@@ -1,0 +1,85 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+
+const config: Config = {
+  title: 'Полезное для меня',
+  tagline: 'Моя коллекция полезных ресурсов, цитат и материалов для саморазвития!',
+  favicon: 'img/hole.png',
+
+  future: {
+    v4: true,
+  },
+
+  url: 'https://arsslv.github.io',
+  baseUrl: '/Aggregation/',
+  organizationName: 'arsslv',
+  projectName: 'Aggregation',
+  trailingSlash: true,
+
+  onBrokenLinks: 'warn',
+
+  i18n: {
+    defaultLocale: 'ru',
+    locales: ['ru'],
+  },
+
+  markdown: {
+    format: 'detect',
+  },
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          routeBasePath: '/',
+          sidebarPath: './sidebars.ts',
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    colorMode: {
+      respectPrefersColorScheme: true,
+    },
+    navbar: {
+      title: 'Полезное для меня',
+      logo: {
+        alt: 'Полезное для меня',
+        src: 'img/logo.svg',
+      },
+      items: [
+        {
+          href: 'https://github.com/arsslv/Aggregation',
+          label: 'GitHub',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: 'Ссылки',
+          items: [
+            {label: 'GitHub', href: 'https://github.com/arsslv/Aggregation'},
+            {label: 'Telegram', href: 'https://t.me/arseniysslv'},
+          ],
+        },
+      ],
+      copyright: `Copyright © ${new Date().getFullYear()} Arseniy Suslov`,
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;
