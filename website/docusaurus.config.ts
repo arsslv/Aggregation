@@ -45,6 +45,12 @@ const config: Config = {
   ],
 
   themeConfig: {
+    docs: {
+      sidebar: {
+        autoCollapseCategories: true,
+        hideable: true,
+      },
+    },
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -52,7 +58,7 @@ const config: Config = {
       title: 'Полезное для меня',
       logo: {
         alt: 'Полезное для меня',
-        src: 'img/logo.svg',
+        src: 'img/hole.png',
       },
       items: [
         {

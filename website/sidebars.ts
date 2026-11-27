@@ -2,11 +2,10 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
   mainSidebar: [
-    {type: 'doc', id: 'index', label: 'Главная'},
     {
       type: 'category',
       label: 'Полезное',
-      collapsed: false,
+      collapsed: true,
       items: [
         {type: 'doc', id: 'useful/general_links', label: 'Ссылки'},
         {type: 'doc', id: 'useful/videos', label: 'Видео'},
@@ -20,10 +19,20 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Чтение',
       collapsed: true,
+      link: {
+        type: 'generated-index',
+        slug: '/reading',
+        title: 'Чтение',
+      },
       items: [
         {
           type: 'category',
           label: 'Список книг',
+          link: {
+            type: 'generated-index',
+            slug: '/reading/book-list',
+            title: 'Список книг',
+          },
           items: [
             {type: 'doc', id: 'reading/to_read', label: 'К прочтению'},
             {type: 'doc', id: 'reading/in_progress', label: 'В процессе'},
