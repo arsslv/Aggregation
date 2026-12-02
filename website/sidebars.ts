@@ -6,13 +6,18 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Полезное',
       collapsed: true,
+      link: {
+        type: 'generated-index',
+        slug: '/useful/title',
+        title: 'Полезное'
+      },
       items: [
-        {type: 'doc', id: 'useful/general_links', label: 'Ссылки'},
-        {type: 'doc', id: 'useful/videos', label: 'Видео'},
-        {type: 'doc', id: 'useful/citations', label: 'Цитаты'},
-        {type: 'doc', id: 'useful/useful', label: 'Полезное каждый день'},
-        {type: 'doc', id: 'useful/other', label: 'Разное'},
-        {type: 'doc', id: 'useful/linux_info', label: 'Инфа по Linux для сайта'},
+        {type: 'doc', id: 'useful/general_links', label: 'Ссылки', customProps: {icon: '🔗', hideDescription: true},},
+        {type: 'doc', id: 'useful/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true},},
+        {type: 'doc', id: 'useful/citations', label: 'Цитаты', customProps: {icon: '💭', hideDescription: true},},
+        {type: 'doc', id: 'useful/useful', label: 'Полезное каждый день', customProps: {icon: '💡', hideDescription: true},},
+        {type: 'doc', id: 'useful/other', label: 'Разное', customProps: {icon: '📌', hideDescription: true},},
+        {type: 'doc', id: 'useful/linux_info', label: 'Инфа по Linux для сайта', customProps: {icon: '🐧', hideDescription: true},},
       ],
     },
     {
@@ -28,28 +33,37 @@ const sidebars: SidebarsConfig = {
         {
           type: 'category',
           label: 'Список книг',
+          collapsed: true,
           link: {
             type: 'generated-index',
             slug: '/reading/book-list',
             title: 'Список книг',
           },
+          customProps: {
+            icon: '📚',
+            hideDescription: true,
+          },
           items: [
-            {type: 'doc', id: 'reading/to_read', label: 'К прочтению'},
-            {type: 'doc', id: 'reading/in_progress', label: 'В процессе'},
-            {type: 'doc', id: 'reading/done', label: 'Прочитано'},
+            {type: 'doc', id: 'reading/to_read', label: 'К прочтению', customProps: {icon: '📖', hideDescription: true},},
+            {type: 'doc', id: 'reading/in_progress', label: 'В процессе', customProps: {icon: '📖', hideDescription: true},},
+            {type: 'doc', id: 'reading/done', label: 'Прочитано', customProps: {icon: '📖', hideDescription: true},},
           ],
         },
         {
           type: 'category',
           label: 'Анализ книг',
+          collapsed: true,
+          link: {
+            type: 'generated-index',
+            slug: '/reading/book-analysis',
+            title: 'Анализ книг',
+          },
+          customProps: {
+            icon: '📑',
+            hideDescription: true,
+          },
           items: [
-            {
-              type: 'category',
-              label: 'The Book on the Taboo',
-              items: [
-                {type: 'doc', id: 'reading/TheBookOnTheTaboo/chapters', label: 'Анализ по главам'},
-              ],
-            },
+            {type: 'doc', id: 'reading/TheBookOnTheTaboo', label: 'The Book On The Taboo', customProps: {icon: '', hideDescription: true},}
           ],
         },
       ],
@@ -58,17 +72,22 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Память',
       collapsed: true,
+      link: {
+        type: 'generated-index',
+        slug: '/memory/title',
+        title: 'Чертоги разума'
+      },
       items: [
-        {type: 'doc', id: 'memory/chemistry', label: 'Химия'},
-        {type: 'doc', id: 'memory/alcohol', label: 'Алкоголь'},
-        {type: 'doc', id: 'memory/history', label: 'История'},
-        {type: 'doc', id: 'memory/directors', label: 'Режиссёры'},
-        {type: 'doc', id: 'memory/outlook', label: 'Кругозор'},
-        {type: 'doc', id: 'memory/deutsch', label: 'Немецкий'},
-        {type: 'doc', id: 'memory/english', label: 'Английский'},
-        {type: 'doc', id: 'memory/french', label: 'Французский'},
-        {type: 'doc', id: 'memory/numbers', label: 'Для чисел'},
-        {type: 'doc', id: 'memory/myths', label: 'Мифы'},
+        {type: 'doc', id: 'memory/chemistry', label: 'Химия', customProps: {icon: '🧪', hideDescription: true},},
+        {type: 'doc', id: 'memory/alcohol', label: 'Алкоголь', customProps: {icon: '🍺', hideDescription: true},},
+        {type: 'doc', id: 'memory/history', label: 'История', customProps: {icon: '📜', hideDescription: true},},
+        {type: 'doc', id: 'memory/directors', label: 'Режиссёры', customProps: {icon: '🎬', hideDescription: true},},
+        {type: 'doc', id: 'memory/outlook', label: 'Кругозор', customProps: {icon: '🌏', hideDescription: true},},
+        {type: 'doc', id: 'memory/deutsch', label: 'Немецкий', customProps: {icon: '🇩🇪', hideDescription: true},},
+        {type: 'doc', id: 'memory/english', label: 'Английский', customProps: {icon: '🇬🇧', hideDescription: true},},
+        {type: 'doc', id: 'memory/french', label: 'Французский', customProps: {icon: '🇫🇷', hideDescription: true},},
+        {type: 'doc', id: 'memory/numbers', label: 'Для чисел', customProps: {icon: '🔢', hideDescription: true},},
+        {type: 'doc', id: 'memory/myths', label: 'Мифы', customProps: {icon: '🏛️', hideDescription: true},},
       ],
     },
     {type: 'doc', id: 'poetry', label: 'Стихотворения'},
@@ -76,30 +95,72 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Карьера',
       collapsed: true,
+      link: {
+        type: 'generated-index',
+        slug: '/career/title',
+        title: 'Карьера',
+      },
       items: [
         {
           type: 'category',
           label: 'Профессии',
+          collapsed: true,
+          link: {
+            type: 'generated-index',
+            slug: '/career/title/professions',
+            title: 'Профессии',
+            },
+            customProps: {
+              icon: '📍',
+              hideDescription: true,
+          },
           items: [
             {
               type: 'category',
               label: 'Системный аналитик',
+              collapsed: true,
+              link: {
+                type: 'generated-index',
+                slug: '/career/title/professions/sys-anal',
+              },
+              customProps: {
+                icon: "📋",
+                hideDescription: true,
+              },
               items: [
-                {type: 'doc', id: 'career/plan', label: 'План (30 дней)'},
-                {type: 'doc', id: 'career/work_in_progress', label: 'Рабочий лист по плану'},
-                {type: 'doc', id: 'career/random_notes', label: 'Случайные заметки'},
+                {type: 'doc', id: 'career/plan', label: 'План', customProps: {icon: '', hideDescription: true},},
+                {type: 'doc', id: 'career/work_in_progress', label: 'Рабочий лист по плану', customProps: {icon: '', hideDescription: true},},
+                {type: 'doc', id: 'career/random_notes', label: 'Случайные заметки', customProps: {icon: '', hideDescription: true},},
               ],
             },
             {
               type: 'category',
               label: 'Системный администратор',
+              collapsed: true,
+              link: {
+                type: 'generated-index',
+                slug: '/career/title/professions/sys-adm',
+              },
+              customProps: {
+                icon: "🖧",
+                hideDescription: true,
+              },
               items: [
                 {
                   type: 'category',
                   label: 'Гайды',
+                  collapsed: true,
+                  link: {
+                    type: 'generated-index',
+                    slug: '/career/title/professions/sys-adm/guides',
+                  },
+                  customProps: {
+                    icon: "🛠️",
+                    hideDescription: true,
+                  },
                   items: [
-                    {type: 'doc', id: 'career/guides/installation-guide', label: 'Установка и проверка программ'},
-                    {type: 'doc', id: 'career/guides/net-access', label: 'Отключение доступа в интернет'},
+                    {type: 'doc', id: 'career/guides/installation-guide', label: 'Установка и проверка программ', customProps: {icon: '', hideDescription: true},},
+                    {type: 'doc', id: 'career/guides/net-access', label: 'Отключение доступа в интернет', customProps: {icon: '', hideDescription: true},},
                   ],
                 },
               ],
@@ -112,19 +173,27 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Планы',
       collapsed: true,
+      link: {
+        type: 'generated-index',
+        slug: '/plans/title',
+      },
       items: [
-        {type: 'doc', id: 'plans/in_progress', label: 'В процессе'},
-        {type: 'doc', id: 'plans/to_do', label: 'Планируется'},
+        {type: 'doc', id: 'plans/in_progress', label: 'В процессе', customProps: {icon: '', hideDescription: true},},
+        {type: 'doc', id: 'plans/to_do', label: 'Планируется', customProps: {icon: '', hideDescription: true},},
       ],
     },
     {
       type: 'category',
       label: 'Курсы',
       collapsed: true,
+      link: {
+        type: 'generated-index',
+        slug: '/courses/title',
+      },
       items: [
-        {type: 'doc', id: 'courses/to_do', label: 'Планируемые курсы'},
-        {type: 'doc', id: 'courses/in_progress', label: 'В процессе'},
-        {type: 'doc', id: 'courses/done', label: 'Пройденные курсы'},
+        {type: 'doc', id: 'courses/to_do', label: 'Планируемые курсы', customProps: {icon: '', hideDescription: true},},
+        {type: 'doc', id: 'courses/in_progress', label: 'В процессе', customProps: {icon: '', hideDescription: true},},
+        {type: 'doc', id: 'courses/done', label: 'Пройденные курсы', customProps: {icon: '', hideDescription: true},},
       ],
     },
   ],

@@ -283,3 +283,7 @@
   border-radius: .65rem;
   background: var(--agg-active);
 }
+
+[class*='generatedIndexPage'] .pagination-nav {
+  display: none;
+}
