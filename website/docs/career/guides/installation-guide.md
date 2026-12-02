@@ -26,10 +26,17 @@ dev-setup/
 
 Запустить скрипт.
 
->Команда для запуска скрипта.
+>[!bug]- Команда для запуска скрипта.
 >```bash
 >sudo bash ~/Загрузки/dev-setup/install-dev.sh
 >```
+
+```bash
+# Собираем сайт
+output_dir="build"
+echo "Результат будет в $output_dir"
+npm run build
+```
 
 ---
 
