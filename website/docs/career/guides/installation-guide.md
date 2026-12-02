@@ -6,45 +6,39 @@ title: Установка и проверка программ
 
 ## Запуск скрипта
 
-Скачать и распаковать папку `dev-setup`.
+1. Скачать и распаковать папку `dev-setup`.
 
 >Архивы программ внутри `installers` распаковывать и переименовывать не нужно.
 
-```text
-dev-setup/
-├── install-dev.sh
-└── installers/
-    ├── code_1.148.0-1795526052_amd64.deb
-    ├── FreeBASIC-1.10.1-linux-x86_64.tar.gz
-    ├── jdk-27_linux-x64_bin.deb
-    ├── kotlin-compiler-2.4.21.zip
-    ├── PABCNETC.zip
-    ├── idea-2026.3.0.1.tar.gz
-    ├── pycharm-2026.3.0.2.tar.gz
-    └── wing-101-12.1.2.0-linux-x64.tar.bz2
-```
+>[!info]- Структура каталогов
+>```text
+>dev-setup/
+>├── install-dev.sh
+>└── installers/
+>    ├── code_1.148.0-1795526052_amd64.deb
+>    ├── FreeBASIC-1.10.1-linux-x86_64.tar.gz
+>    ├── jdk-27_linux-x64_bin.deb
+>    ├── kotlin-compiler-2.4.21.zip
+>    ├── PABCNETC.zip
+>    ├── idea-2026.3.0.1.tar.gz
+>    ├── pycharm-2026.3.0.2.tar.gz
+>    └── wing-101-12.1.2.0-linux-x64.tar.bz2
+>```
 
-Запустить скрипт.
+2. Запустить скрипт.
 
->[!bug]- Команда для запуска скрипта.
+>[!info]- Команда для запуска скрипта.
 >```bash
 >sudo bash ~/Загрузки/dev-setup/install-dev.sh
 >```
-
-```bash
-# Собираем сайт
-output_dir="build"
-echo "Результат будет в $output_dir"
-npm run build
-```
 
 ---
 
 ## Установка зависимостей FreeBASIC
 
-В терминале ввести команды:
+В терминале установить библиотеки.
 
->Установка библиотек
+>[!info]- Команды для установки библиотек
 >```bash
 >sudo apt install libncurses-dev
 >sudo apt install libtinfo5
@@ -56,7 +50,7 @@ npm run build
 
 ### Python
 
-#### Vs Code
+#### VSCode
 
 1. Открыть **Extensions (расширения)** в левом боковом меню и установить расширение **Pyhton** (от Microsoft).
 2. **Ctrl+Shift+P** -> `Python: Select Interpreter` -> должен быть выбран `/usr/bin/python3`.
@@ -66,20 +60,22 @@ npm run build
 print("Python OK")
 ```
 
->Сохранить файл (**Ctrl+S**) и нажать **Run Python File**. 
+4. Сохранить файл (**Ctrl+S**) и нажать **Run Python File**. 
 >Должно выдать `Python OK`.
 
 #### PyCharm
 
 1. Проверить, что **System Interpreter** — `/usr/bin/python3`.
 2. Открыть файл **`hello.py`**.
-3. Запустить файл -> `Python OK`.
+3. Запустить файл.
+>Должно появиться `Python OK`.
 
 #### Wing 101
 
 1. Проверить, что **System Interpreter** — `/usr/bin/python3`.
 2. Открыть файл **`hello.py`**.
-3. Запустить файл -> `Python OK`.
+3. Запустить файл.
+>Должно появиться `Python OK`.
 
 ### C++ в VS Code
 
@@ -96,12 +92,12 @@ int main() {
 
 >Может появиться уведомление
 >
->Do you want to install the recommended 'C/C++ Extension Pack' extension from Microsoft for the C++ language?
+>`Do you want to install the recommended 'C/C++ Extension Pack' extension from Microsoft for the C++ language?`
 >
 >**Согласиться и нажать кнопку Install.**
 
-Сохранить файл (**Ctrl+S**).
-Нажать правой кнопкой мыши на код -> Run Code -> `C++ OK`.
+3. Сохранить файл (**Ctrl+S**).
+4. Нажать правой кнопкой мыши на код -> Run Code -> `C++ OK`.
 
 ---
 
@@ -111,7 +107,9 @@ int main() {
 
 1. Создать проект **New Project → Java**.
 2. Проверить, что выбран установленный **JDK** и система сборки **IntelliJ**.
-3. Правый клик по папке исходников → **New** → **Java Class** → `Main`. IntelliJ создаст `Main.java`. Метод `public static...` пишется внутри класса:
+3. Нажать правой кнопкой мыши на папку исходников → **New** → **Java Class** → `Main`. 
+
+>IntelliJ создаст `Main.java`. Метод `public static...` пишется внутри класса:
 
 ```java
     public class Main {
@@ -121,8 +119,8 @@ int main() {
     }
 ```
 
-> Нажать зелёный треугольник рядом с `main`. 
-> В панели **Run** должно появиться `Java OK`.
+4. Нажать зелёный треугольник рядом с `main`. 
+> Должно появиться `Java OK`.
 
 ### Kotlin
 
@@ -136,8 +134,8 @@ int main() {
     }
 ```
 
-> Нажать зелёный треугольник рядом с `main`. 
-> В панели **Run** должно появиться `Kotlin OK`.
+4. Нажать зелёный треугольник рядом с `main`. 
+> Должно появиться `Kotlin OK`.
 
 ---
 
@@ -147,7 +145,7 @@ int main() {
 
 ### Free Pascal и PascalABC.NET
 
-Создать и сохранить файл **`hello.pas`**:
+1. Создать и сохранить файл **`hello.pas`**:
 
 ```pascal
 program Hello;
@@ -156,34 +154,35 @@ begin
 end.
 ```
 
-Выполнить обе строки **по отдельности**:
+2. Выполнить обе строки **по отдельности**:
 
 ```bash
 fpc hello.pas && ./hello
 pabcnetc hello.pas && mono hello.exe
 ```
 
->Обе должны вывести `Pascal OK`. 
+>Обе строки должны вывести `Pascal OK`. 
 
 ### FreeBASIC
 
-Создать и сохранить файл **`hello.bas`**:
+1. Создать и сохранить файл **`hello.bas`**:
 
 ```basic
 Print "BASIC OK"
 ```
 
-Выполнить в терминале:
+2. Выполнить в терминале:
 
 ```bash
 fbc -version
 fbc hello.bas -x hello-basic && ./hello-basic
 ```
-> Ожидаемый вывод — `BASIC OK`.
+> Должно появиться `BASIC OK`.
+
 
 ### D
 
-Создать и сохранить файл **`hello.d`**:
+1. Создать и сохранить файл **`hello.d`**:
 
 ```d
 import std.stdio;
@@ -193,7 +192,7 @@ void main() {
 }
 ```
 
-Выполнить в терминале:
+2. Выполнить в терминале:
 
 ```bash
 gdc hello.d -o hello-d && ./hello-d
@@ -202,7 +201,7 @@ gdc hello.d -o hello-d && ./hello-d
 ldc2 hello.d -of=hello-d && ./hello-d
 ```
 
-> Ожидаемый вывод — `D OK`.
+> Должно появиться  — `D OK`.
 
 
 
