@@ -1,5 +1,4 @@
-/* Aggregation — a quiet reading space inspired by Linear.
-   Replace website/src/css/custom.css with this file. */
+@import 'rehype-callouts/theme/obsidian';
 
 :root {
   --agg-bg: #f9f9fc;
@@ -14,6 +13,15 @@
   --agg-glass: rgb(249 249 252 / 92%);
   --agg-shadow: 0 12px 36px rgb(28 24 65 / 5%);
   --agg-rule: linear-gradient(90deg, #695cf0, #b5aafc 58%, transparent);
+
+  --callout-info: #2989a4;
+  --callout-tip: #5145cd;
+  --callout-warning: #c77700;
+  --callout-error: #c0392b;
+  --callout-bug: #c0392b;
+  --callout-fail: #a93226;
+  --callout-question: #b8860b;
+  --callout-done: #2e8555;
 
   --ifm-color-primary: #5145cd;
   --ifm-color-primary-dark: #4539ba;
@@ -51,6 +59,17 @@
   --ifm-table-border-color: var(--agg-border);
   --ifm-table-stripe-background: var(--agg-soft);
   --docusaurus-highlighted-code-line-bg: rgb(81 69 205 / 12%);
+}
+
+html[data-theme='dark'] {
+  --callout-info: #7abacc;
+  --callout-tip: #b9afff;
+  --callout-warning: #ffb86c;
+  --callout-error: #ff6b6b;
+  --callout-bug: #ff6b6b;
+  --callout-fail: #e05555;
+  --callout-question: #ffd166;
+  --callout-done: #78dba9;
 }
 
 [data-theme='dark'] {
@@ -285,5 +304,131 @@
 }
 
 [class*='generatedIndexPage'] .pagination-nav {
+  display: none;
+}
+
+/* ===== Callout'ы Obsidian ===== */
+
+/* Базовая подложка: работает и в светлой, и в тёмной теме.
+   Акцент задаётся через --agg-callout-accent (по умолчанию — нейтральный). */
+.theme-doc-markdown .callout[data-callout] {
+  --agg-callout-accent: var(--agg-muted);
+
+  mix-blend-mode: normal !important; /* исправляет невидимость в тёмной теме */
+
+  background-color: color-mix(
+    in srgb,
+    var(--agg-callout-accent) 14%,
+    var(--agg-panel)
+  ) !important;
+  border-inline-start: 3px solid var(--agg-callout-accent) !important;
+  color: var(--agg-ink);
+}
+
+/* info */
+.theme-doc-markdown .callout[data-callout='info'] {
+  --agg-callout-accent: var(--callout-info);
+}
+
+/* tip */
+.theme-doc-markdown .callout:is(
+  [data-callout='tip'], [data-callout='hint'], [data-callout='important']
+) {
+  --agg-callout-accent: var(--callout-tip);
+}
+
+/* warning */
+.theme-doc-markdown .callout:is(
+  [data-callout='warning'], [data-callout='caution'], [data-callout='attention']
+) {
+  --agg-callout-accent: var(--callout-warning);
+}
+
+/* error */
+.theme-doc-markdown .callout:is(
+  [data-callout='error'], [data-callout='danger']
+) {
+  --agg-callout-accent: var(--callout-error);
+}
+
+/* bug */
+.theme-doc-markdown .callout[data-callout='bug'] {
+  --agg-callout-accent: var(--callout-bug);
+}
+
+/* fail */
+.theme-doc-markdown .callout:is(
+  [data-callout='fail'], [data-callout='failure'], [data-callout='missing']
+) {
+  --agg-callout-accent: var(--callout-fail);
+}
+
+/* question */
+.theme-doc-markdown .callout:is(
+  [data-callout='question'], [data-callout='help'], [data-callout='faq']
+) {
+  --agg-callout-accent: var(--callout-question);
+}
+
+/* done */
+.theme-doc-markdown .callout:is(
+  [data-callout='done'], [data-callout='success'], [data-callout='check']
+) {
+  --agg-callout-accent: var(--callout-done);
+}
+
+/* Заголовок, иконка и стрелка используют акцентный цвет */
+.theme-doc-markdown .callout
+  :is(.callout-title, .callout-title-text, .callout-title-icon, .callout-fold-icon) {
+  color: var(--agg-callout-accent) !important;
+}
+
+/* Контент — основным цветом текста */
+.theme-doc-markdown .callout .callout-content {
+  color: var(--agg-ink);
+}
+
+/* Складные callout'ы */
+.theme-doc-markdown details.callout > summary {
+  cursor: pointer;
+}
+
+/* Если используется складной callout (<details>), нужно стилизовать и summary */
+html[data-theme='dark'] .theme-doc-markdown [data-callout] > summary {
+  color: #d8d1ff !important;
+  cursor: pointer;
+}
+
+html[data-theme='dark'] .theme-doc-markdown .callout {
+  mix-blend-mode: normal !important;
+}
+
+/* Цвет полоски зависит от языка блока. */
+.theme-doc-markdown .theme-code-block:is(.language-bash, .language-sh),
+.theme-doc-markdown .theme-code-block:has(pre:is(.language-bash, .language-sh)) {
+  --agg-code-accent: #38a87b;
+}
+
+.theme-doc-markdown .theme-code-block.language-python,
+.theme-doc-markdown .theme-code-block:has(pre.language-python) {
+  --agg-code-accent: #628ee8;
+}
+
+.theme-doc-markdown .theme-code-block:is(.language-yaml, .language-yml),
+.theme-doc-markdown .theme-code-block:has(pre:is(.language-yaml, .language-yml)) {
+  --agg-code-accent: #d98b46;
+}
+
+.theme-doc-markdown .theme-code-block {
+  border-inline-start: 3px solid var(--agg-code-accent, var(--agg-border));
+}
+
+/* Убираем оформление alert--info только у сворачиваемых callout'ов. */
+.theme-doc-markdown details.callout.alert[data-callout] {
+  --ifm-alert-border-color: transparent;
+}
+
+/* Оставляем стрелку Obsidian справа, убираем треугольник Docusaurus слева. */
+.theme-doc-markdown details.callout.alert[data-callout] > summary::before {
   display: none;
 }
