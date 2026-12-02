@@ -1,5 +1,6 @@
 ---
 title: Отключение доступа в интернет
+slug: /career/professions/sys-adm/guides/net-access
 ---
 
 # **Отключение доступа в интернет**

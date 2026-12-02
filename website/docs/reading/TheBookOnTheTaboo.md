@@ -1,5 +1,6 @@
 ---
 title: The Book On The Taboo
+slug: /reading/book-analysis/TheBookOnTheTaboo
 ---
 
 # The Book On The Taboo

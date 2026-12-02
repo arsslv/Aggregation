@@ -1,5 +1,6 @@
 ---
 title: Рабочий лист по плану
+slug: /career/professions/sys-anal/working_notes
 ---
 
 # **Рабочий лист по плану**

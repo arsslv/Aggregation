@@ -1,5 +1,6 @@
 ---
 title: В процессе
+slug: /reading/book-list/in_progress
 ---
 
 # **В процессе**

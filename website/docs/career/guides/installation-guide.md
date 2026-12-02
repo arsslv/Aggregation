@@ -1,5 +1,6 @@
 ---
 title: Установка и проверка программ
+slug: /career/professions/sys-adm/guides/installation_guide
 ---
 
 # **Установка и проверка программ**

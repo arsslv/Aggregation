@@ -8,16 +8,41 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       link: {
         type: 'generated-index',
-        slug: '/useful/title',
+        slug: '/useful',
         title: 'Полезное'
       },
       items: [
         {type: 'doc', id: 'useful/general_links', label: 'Ссылки', customProps: {icon: '🔗', hideDescription: true},},
         {type: 'doc', id: 'useful/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true},},
         {type: 'doc', id: 'useful/citations', label: 'Цитаты', customProps: {icon: '💭', hideDescription: true},},
-        {type: 'doc', id: 'useful/useful', label: 'Лайфхаки', customProps: {icon: '💡', hideDescription: true},},
+        {type: 'doc', id: 'useful/lifehacks', label: 'Лайфхаки', customProps: {icon: '💡', hideDescription: true},},
         {type: 'doc', id: 'useful/other', label: 'Разное', customProps: {icon: '📌', hideDescription: true},},
         {type: 'doc', id: 'useful/linux_info', label: 'Инфа по Linux для сайта', customProps: {icon: '🐧', hideDescription: true},},
+        {
+          type: 'category',
+          label: 'LLM',
+          collapsed: true,
+          link: {
+            type: 'generated-index',
+            slug: '/useful/LLM',
+            title: 'LLM',
+          },
+          customProps: {
+            icon: '🤖',
+            hideDescription: true,
+          },
+          items: [
+            {
+              type: 'link',
+              label: 'Модели ИИ',
+              href: '/img/models.html',
+              customProps: {
+                icon: "",
+                hideDescription: true,
+              },
+            },
+          ],
+        },
       ],
     },
     {
@@ -74,7 +99,7 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       link: {
         type: 'generated-index',
-        slug: '/memory/title',
+        slug: '/memory',
         title: 'Чертоги разума'
       },
       items: [
@@ -97,7 +122,7 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       link: {
         type: 'generated-index',
-        slug: '/career/title',
+        slug: '/career',
         title: 'Карьера',
       },
       items: [
@@ -107,7 +132,7 @@ const sidebars: SidebarsConfig = {
           collapsed: true,
           link: {
             type: 'generated-index',
-            slug: '/career/title/professions',
+            slug: '/career/professions',
             title: 'Профессии',
             },
             customProps: {
@@ -121,7 +146,7 @@ const sidebars: SidebarsConfig = {
               collapsed: true,
               link: {
                 type: 'generated-index',
-                slug: '/career/title/professions/sys-anal',
+                slug: '/career/professions/sys-anal',
               },
               customProps: {
                 icon: "📋",
@@ -139,7 +164,7 @@ const sidebars: SidebarsConfig = {
               collapsed: true,
               link: {
                 type: 'generated-index',
-                slug: '/career/title/professions/sys-adm',
+                slug: '/career/professions/sys-adm',
               },
               customProps: {
                 icon: "🖧",
@@ -152,7 +177,7 @@ const sidebars: SidebarsConfig = {
                   collapsed: true,
                   link: {
                     type: 'generated-index',
-                    slug: '/career/title/professions/sys-adm/guides',
+                    slug: '/career/professions/sys-adm/guides',
                   },
                   customProps: {
                     icon: "🛠️",
@@ -175,7 +200,7 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       link: {
         type: 'generated-index',
-        slug: '/plans/title',
+        slug: '/plans',
       },
       items: [
         {type: 'doc', id: 'plans/in_progress', label: 'В процессе', customProps: {icon: '⌛', hideDescription: true},},
@@ -188,7 +213,7 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       link: {
         type: 'generated-index',
-        slug: '/courses/title',
+        slug: '/courses',
       },
       items: [
         {type: 'doc', id: 'courses/to_do', label: 'Планируемые курсы', customProps: {icon: '📅', hideDescription: true},},

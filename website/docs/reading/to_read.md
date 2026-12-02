@@ -1,5 +1,6 @@
 ---
 title: К прочтению
+slug: /reading/book-list/to_read
 ---
 
 # **К прочтению**

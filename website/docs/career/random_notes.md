@@ -1,5 +1,6 @@
 ---
 title: Случайные заметки
+slug: /career/professions/sys-anal/random_notes
 ---
 
 # **Случайные заметки**

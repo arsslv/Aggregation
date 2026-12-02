@@ -1,5 +1,6 @@
 ---
 title: Прочитано
+slug: /reading/book-list/done
 ---
 
 # **Прочитано**

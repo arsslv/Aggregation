@@ -1,5 +1,6 @@
 ---
 title: План
+slug: /career/professions/sys-anal/plan
 ---
 
 # **План**
