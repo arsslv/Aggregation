@@ -1,0 +1,289 @@
+/* Aggregation — a quiet reading space inspired by Linear.
+   Replace website/src/css/custom.css with this file. */
+
+:root {
+  --agg-bg: #f9f9fc;
+  --agg-panel: #ffffff;
+  --agg-soft: #f0f0f7;
+  --agg-border: #e1e2eb;
+  --agg-ink: #191a28;
+  --agg-muted: #50536a;
+  --agg-accent: #5145cd;
+  --agg-accent-hover: #3e33ab;
+  --agg-active: #eeecff;
+  --agg-glass: rgb(249 249 252 / 92%);
+  --agg-shadow: 0 12px 36px rgb(28 24 65 / 5%);
+  --agg-rule: linear-gradient(90deg, #695cf0, #b5aafc 58%, transparent);
+
+  --ifm-color-primary: #5145cd;
+  --ifm-color-primary-dark: #4539ba;
+  --ifm-color-primary-darker: #4135b0;
+  --ifm-color-primary-darkest: #352b91;
+  --ifm-color-primary-light: #6559d7;
+  --ifm-color-primary-lighter: #7065de;
+  --ifm-color-primary-lightest: #9188ee;
+  --ifm-background-color: var(--agg-bg);
+  --ifm-background-surface-color: var(--agg-panel);
+  --ifm-font-color-base: var(--agg-ink);
+  --ifm-heading-color: var(--agg-ink);
+  --ifm-link-color: var(--agg-accent);
+  --ifm-link-hover-color: var(--agg-accent-hover);
+  --ifm-font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --ifm-line-height-base: 1.65;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-background-color: var(--agg-panel);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: var(--agg-ink);
+  --ifm-navbar-link-hover-color: var(--agg-accent);
+  --ifm-menu-color: var(--agg-muted);
+  --ifm-menu-color-active: var(--agg-accent);
+  --ifm-menu-color-background-hover: var(--agg-soft);
+  --ifm-menu-color-background-active: var(--agg-active);
+  --ifm-menu-link-padding-vertical: .43rem;
+  --ifm-menu-link-padding-horizontal: .65rem;
+  --ifm-menu-link-sublist-icon-filter: none;
+  --ifm-global-radius: .65rem;
+  --ifm-toc-border-color: var(--agg-border);
+  --ifm-color-emphasis-300: var(--agg-border);
+  --ifm-code-background: var(--agg-soft);
+  --ifm-code-font-size: 89%;
+  --ifm-table-border-color: var(--agg-border);
+  --ifm-table-stripe-background: var(--agg-soft);
+  --docusaurus-highlighted-code-line-bg: rgb(81 69 205 / 12%);
+}
+
+[data-theme='dark'] {
+  --agg-bg: #101116;
+  --agg-panel: #171820;
+  --agg-soft: #20222d;
+  --agg-border: #2d3040;
+  --agg-ink: #ededf5;
+  --agg-muted: #b3b6cb;
+  --agg-accent: #b9afff;
+  --agg-accent-hover: #d8d1ff;
+  --agg-active: #292343;
+  --agg-glass: rgb(16 17 22 / 92%);
+  --agg-shadow: 0 12px 36px rgb(0 0 0 / 18%);
+  --agg-rule: linear-gradient(90deg, #9e8dff, #534785 58%, transparent);
+
+  --ifm-color-primary: #b9afff;
+  --ifm-color-primary-dark: #a195ff;
+  --ifm-color-primary-darker: #9588ff;
+  --ifm-color-primary-darkest: #7160f4;
+  --ifm-color-primary-light: #cbc3ff;
+  --ifm-color-primary-lighter: #d4ceff;
+  --ifm-color-primary-lightest: #eeebff;
+  --ifm-background-color: var(--agg-bg);
+  --ifm-background-surface-color: var(--agg-panel);
+  --ifm-code-background: var(--agg-soft);
+  --ifm-menu-link-sublist-icon-filter: invert(1);
+  --docusaurus-highlighted-code-line-bg: rgb(185 175 255 / 15%);
+}
+
+::selection {
+  color: var(--agg-ink);
+  background: var(--agg-active);
+}
+
+:where(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--agg-accent);
+  outline-offset: 3px;
+}
+
+/* Header */
+.navbar {
+  border-bottom: 1px solid var(--agg-border);
+  padding-inline: clamp(.75rem, 2vw, 2rem);
+}
+
+.navbar__brand { min-width: 0; }
+
+.navbar__title {
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.navbar__logo img { border-radius: .45rem; }
+
+.navbar__link {
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+/* Keep the translucent effect desktop-only: the mobile drawer must stay opaque. */
+@media (min-width: 997px) {
+  @supports (backdrop-filter: blur(14px)) {
+    .navbar {
+      background: var(--agg-glass);
+      backdrop-filter: blur(14px);
+    }
+  }
+}
+
+/* Sidebar and page outline */
+.theme-doc-sidebar-container {
+  background: var(--agg-panel);
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  min-width: 0;
+  font-size: .875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-sidebar-menu .menu__link--active:not(.menu__link--sublist) {
+  background: var(--agg-active);
+  box-shadow: inset 2px 0 var(--agg-accent);
+  font-weight: 650;
+}
+
+.theme-doc-sidebar-menu .menu__list .menu__list {
+  margin-left: .65rem;
+  padding-left: .5rem;
+  border-left: 1px solid var(--agg-border);
+}
+
+.table-of-contents {
+  --ifm-toc-link-color: var(--agg-muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.table-of-contents__link--active { font-weight: 650; }
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: var(--agg-soft);
+  color: var(--agg-accent);
+}
+
+/* Reading surface */
+.theme-doc-markdown {
+  max-width: 78ch;
+  margin-inline: auto;
+  overflow-wrap: break-word;
+}
+
+.theme-doc-markdown h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -.047em;
+  text-wrap: balance;
+}
+
+.theme-doc-markdown h1::after {
+  display: block;
+  width: min(9rem, 45%);
+  height: 3px;
+  margin-top: .85rem;
+  border-radius: 999px;
+  background: var(--agg-rule);
+  content: '';
+}
+
+.theme-doc-markdown h2 {
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--agg-border);
+  font-size: clamp(1.4rem, 1.2rem + .75vw, 1.85rem);
+  letter-spacing: -.027em;
+}
+
+.theme-doc-markdown h3 { letter-spacing: -.018em; }
+
+.theme-doc-markdown :is(p, li, td, dd) a:not(.hash-link) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown :is(p, li, td, dd) a:hover {
+  text-decoration-color: currentColor;
+}
+
+.theme-doc-markdown blockquote {
+  margin-inline: 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--agg-border);
+  border-inline-start: 3px solid var(--agg-accent);
+  border-radius: var(--ifm-global-radius);
+  background: var(--agg-panel);
+  color: var(--agg-muted);
+}
+
+.theme-doc-markdown blockquote > :last-child { margin-bottom: 0; }
+
+.theme-doc-markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+.theme-doc-markdown p > img:only-child { border-radius: .65rem; }
+
+.theme-doc-markdown table { max-width: 100%; }
+.theme-doc-markdown th { background: var(--agg-panel); }
+
+.theme-doc-markdown :not(pre) > code {
+  border: 1px solid var(--agg-border);
+  color: var(--agg-ink);
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown pre code { overflow-wrap: normal; }
+
+.theme-doc-markdown .theme-code-block {
+  border: 1px solid var(--agg-border);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: none;
+}
+
+.theme-doc-markdown .theme-admonition { box-shadow: none; }
+
+/* Previous/next and footer */
+.pagination-nav__link {
+  border-color: var(--agg-border);
+  border-radius: .85rem;
+  background: var(--agg-panel);
+  box-shadow: var(--agg-shadow);
+}
+
+.pagination-nav__link:hover { border-color: var(--agg-accent); }
+.pagination-nav__sublabel { color: var(--agg-muted); }
+
+.footer.footer--dark {
+  --ifm-footer-background-color: var(--agg-panel);
+  --ifm-footer-color: var(--agg-muted);
+  --ifm-footer-title-color: var(--agg-ink);
+  --ifm-footer-link-color: var(--agg-muted);
+  --ifm-footer-link-hover-color: var(--agg-accent);
+  border-top: 1px solid var(--agg-border);
+}
+
+.footer__copyright { font-size: .85rem; }
+
+@media (max-width: 996px) {
+  :root { --ifm-navbar-height: 3.5rem; }
+  .navbar__title { font-size: .95rem; }
+  .theme-doc-markdown { max-width: 72ch; }
+}
+
+@media (max-width: 420px) {
+  .pagination-nav { grid-template-columns: minmax(0, 1fr); }
+  .pagination-nav__link--next { grid-column: 1; }
+}
+
+/* Отдельная подложка для содержимого раздела верхнего уровня. */
+:is(ul.theme-doc-sidebar-menu, .theme-doc-sidebar-menu > ul.menu__list)
+  > li.menu__list-item > ul.menu__list {
+  margin: .35rem 0 .7rem .35rem;
+  padding: .35rem;
+  border: 1px solid var(--agg-border);
+  border-inline-start: 3px solid var(--agg-accent);
+  border-radius: .65rem;
+  background: var(--agg-active);
+}
+
+[class*='generatedIndexPage'] .pagination-nav {
+  display: none;
+}
