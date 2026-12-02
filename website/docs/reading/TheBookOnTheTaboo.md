@@ -1,3 +1,7 @@
+---
+title: The Book On The Taboo
+---
+
 # The Book On The Taboo
 
 ### **I. Inside Information**

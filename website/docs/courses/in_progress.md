@@ -1,3 +1,7 @@
+---
+title: В процессе
+---
+
 # **В процессе**
 
 - [Курс «Python: основы и применение»](https://stepik.org/course/512/syllabus);
