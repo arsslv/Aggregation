@@ -573,7 +573,3 @@ title: Лайфхаки
 7. Убрать любой шум.
 
 ![parkinson's_law](img/parkinsons_law.png)
-
-### **Модели ИИ**
-
-[Сравнительная характеристика моделей](pathname:///img/models.html)

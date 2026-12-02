@@ -35,7 +35,7 @@ const sidebars: SidebarsConfig = {
             {
               type: 'link',
               label: 'Модели ИИ',
-              href: '/img/models.html',
+              href: 'https://arsslv.github.io/Aggregation/img/models.html',
               customProps: {
                 icon: "",
                 hideDescription: true,
