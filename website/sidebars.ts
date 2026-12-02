@@ -28,7 +28,7 @@ const sidebars: SidebarsConfig = {
             title: 'LLM',
           },
           customProps: {
-            icon: '🤖',
+            icon: '',
             hideDescription: true,
           },
           items: [
@@ -37,7 +37,7 @@ const sidebars: SidebarsConfig = {
               label: 'Модели ИИ',
               href: 'https://arsslv.github.io/Aggregation/img/models.html',
               customProps: {
-                icon: "",
+                icon: "🤖",
                 hideDescription: true,
               },
             },
