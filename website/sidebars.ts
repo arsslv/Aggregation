@@ -15,7 +15,7 @@ const sidebars: SidebarsConfig = {
         {type: 'doc', id: 'useful/general_links', label: 'Ссылки', customProps: {icon: '🔗', hideDescription: true},},
         {type: 'doc', id: 'useful/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true},},
         {type: 'doc', id: 'useful/citations', label: 'Цитаты', customProps: {icon: '💭', hideDescription: true},},
-        {type: 'doc', id: 'useful/useful', label: 'Полезное каждый день', customProps: {icon: '💡', hideDescription: true},},
+        {type: 'doc', id: 'useful/useful', label: 'Лайфхаки', customProps: {icon: '💡', hideDescription: true},},
         {type: 'doc', id: 'useful/other', label: 'Разное', customProps: {icon: '📌', hideDescription: true},},
         {type: 'doc', id: 'useful/linux_info', label: 'Инфа по Linux для сайта', customProps: {icon: '🐧', hideDescription: true},},
       ],
@@ -44,9 +44,9 @@ const sidebars: SidebarsConfig = {
             hideDescription: true,
           },
           items: [
-            {type: 'doc', id: 'reading/to_read', label: 'К прочтению', customProps: {icon: '📖', hideDescription: true},},
-            {type: 'doc', id: 'reading/in_progress', label: 'В процессе', customProps: {icon: '📖', hideDescription: true},},
-            {type: 'doc', id: 'reading/done', label: 'Прочитано', customProps: {icon: '📖', hideDescription: true},},
+            {type: 'doc', id: 'reading/to_read', label: 'К прочтению', customProps: {icon: '📅', hideDescription: true},},
+            {type: 'doc', id: 'reading/in_progress', label: 'В процессе', customProps: {icon: '⌛', hideDescription: true},},
+            {type: 'doc', id: 'reading/done', label: 'Прочитано', customProps: {icon: '✅', hideDescription: true},},
           ],
         },
         {
@@ -178,8 +178,8 @@ const sidebars: SidebarsConfig = {
         slug: '/plans/title',
       },
       items: [
-        {type: 'doc', id: 'plans/in_progress', label: 'В процессе', customProps: {icon: '', hideDescription: true},},
-        {type: 'doc', id: 'plans/to_do', label: 'Планируется', customProps: {icon: '', hideDescription: true},},
+        {type: 'doc', id: 'plans/in_progress', label: 'В процессе', customProps: {icon: '⌛', hideDescription: true},},
+        {type: 'doc', id: 'plans/to_do', label: 'Планируется', customProps: {icon: '📅', hideDescription: true},},
       ],
     },
     {
@@ -191,9 +191,9 @@ const sidebars: SidebarsConfig = {
         slug: '/courses/title',
       },
       items: [
-        {type: 'doc', id: 'courses/to_do', label: 'Планируемые курсы', customProps: {icon: '', hideDescription: true},},
-        {type: 'doc', id: 'courses/in_progress', label: 'В процессе', customProps: {icon: '', hideDescription: true},},
-        {type: 'doc', id: 'courses/done', label: 'Пройденные курсы', customProps: {icon: '', hideDescription: true},},
+        {type: 'doc', id: 'courses/to_do', label: 'Планируемые курсы', customProps: {icon: '📅', hideDescription: true},},
+        {type: 'doc', id: 'courses/in_progress', label: 'В процессе', customProps: {icon: '⌛', hideDescription: true},},
+        {type: 'doc', id: 'courses/done', label: 'Пройденные курсы', customProps: {icon: '✅', hideDescription: true},},
       ],
     },
   ],
