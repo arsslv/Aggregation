@@ -78,3 +78,50 @@
     gap: .1rem;
   }
 }
+
+.partsPanel {
+  margin-block-start: 1.25rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--agg-border);
+  border-radius: .75rem;
+  background: var(--agg-soft);
+}
+
+/* Не наследуем крупное оформление h2 обычной заметки. */
+.partsPanel .partsHeading {
+  margin: 0 0 .65rem;
+  padding: 0;
+  border: 0;
+  color: var(--agg-muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.partsPanel .partsList {
+  display: grid;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partsList .part {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  padding: .45rem .65rem;
+  border-radius: .5rem;
+  background: var(--agg-panel);
+}
+
+.partSymbol {
+  color: var(--agg-accent);
+  font-family: 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  text-align: center;
+}

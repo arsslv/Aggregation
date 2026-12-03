@@ -111,12 +111,23 @@ export function KanjiCard({id}: {id: KanjiId}) {
               ? <ReadingList readings={entry.kun} />
               : 'Нет общеупотребительного'}
           </dd></div>
-          <div><dt>Количество черт</dt><dd>{entry.strokes}</dd></div>
-          <div><dt>Словарный радикал</dt><dd>{entry.radical}</dd></div>
-          <div><dt>Компоненты</dt><dd lang={entry.components.length ? 'ja' : undefined}>
-            {entry.components.join(' · ') || 'Совпадает с радикалом'}
-          </dd></div>
+          {/*<div><dt>Количество черт</dt><dd>{entry.strokes}</dd></div>
+          <div><dt>Словарный радикал</dt><dd>{entry.radical}</dd></div>*/}
         </dl>
+        {entry.components.length > 0 && (
+          <section className={styles.partsPanel} aria-label="Из чего состоит">
+            <h2 className={styles.partsHeading}>Из чего состоит</h2>
+
+            <ul className={styles.partsList}>
+              {entry.components.map(({symbol, label}) => (
+                <li key={symbol} className={styles.part}>
+                  <span lang="ja" className={styles.partSymbol}>{symbol}</span>
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </>
   );
