@@ -125,3 +125,16 @@
   line-height: 1.2;
   text-align: center;
 }
+
+.readingMeaning {
+  display: block;
+  width: fit-content;
+  margin-block: .2rem .4rem;
+  padding: .15rem .5rem;
+  border-inline-start: 2px solid var(--agg-accent);
+  border-radius: .25rem;
+  background: var(--agg-soft);
+  color: var(--agg-muted);
+  font-size: .85rem;
+  line-height: 1.45;
+}

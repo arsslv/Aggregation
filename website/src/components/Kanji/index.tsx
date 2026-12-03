@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import Link from '@docusaurus/Link';
-import {entries, kanjiPath, type KanjiId} from './entries';
+import {entries, kanjiPath, type KanjiId, type KanjiEntry} from './entries';
 import styles from './styles.module.css';
 
 export function KanjiGrid() {
@@ -30,7 +30,6 @@ export function KanjiGrid() {
         {results.map(([id, entry]) => (
           <Link key={id} to={`${kanjiPath}/${entry.character}/`} className={styles.tile}>
             <span lang="ja" className={styles.symbol}>{entry.character}</span>
-            <span>{entry.meanings[0]}</span>
           </Link>
         ))}
       </div>
@@ -38,7 +37,13 @@ export function KanjiGrid() {
   );
 }
 
-function ReadingList({readings}: {readings: readonly string[]}) {
+function ReadingList({
+  readings,
+  meanings,
+}: {
+  readings: readonly string[];
+  meanings?: Readonly<Record<string, string>>;
+}) {
   const [message, setMessage] = useState('');
 
   function speak(reading: string) {
@@ -80,6 +85,9 @@ function ReadingList({readings}: {readings: readonly string[]}) {
               aria-label={`Озвучить чтение ${reading}`}>
               🔊
             </button>
+            {meanings?.[reading] && (
+              <span className={styles.readingMeaning}>{meanings[reading]}</span>
+            )}
           </li>
         ))}
       </ul>
@@ -89,7 +97,7 @@ function ReadingList({readings}: {readings: readonly string[]}) {
 }
 
 export function KanjiCard({id}: {id: KanjiId}) {
-  const entry = entries[id];
+  const entry: KanjiEntry = entries[id];
 
   return (
     <>
@@ -105,10 +113,10 @@ export function KanjiCard({id}: {id: KanjiId}) {
                 <li key={meaning}>{meaning}</li>
               ))}
             </ul></dd></div>
-          <div><dt>Онное чтение</dt><dd><ReadingList readings={entry.on} /></dd></div>
+          <div><dt>Онное чтение</dt><dd><ReadingList readings={entry.on} meanings={entry.readingMeanings} /></dd></div>
           <div><dt>Кунное чтение</dt><dd>
             {entry.kun.length
-              ? <ReadingList readings={entry.kun} />
+              ? <ReadingList readings={entry.kun} meanings={entry.readingMeanings} />
               : 'Нет общеупотребительного'}
           </dd></div>
           {/*<div><dt>Количество черт</dt><dd>{entry.strokes}</dd></div>

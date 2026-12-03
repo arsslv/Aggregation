@@ -1,42 +1,114 @@
-type KanjiEntry = {
+export type KanjiEntry = {
   character: string;
   meanings: string[];
   on: string[];
   kun: string[];
-  strokes: number;
-  radical: string;
+  /*strokes: number;
+  radical: string;*/
   components: {symbol: string; label: string}[];
+  readingMeanings?: Record<string, string>;
 };
 
 export const entries = {
   礼: {
     character: '礼',
     meanings: ['этикет', 'вежливость', 'поклон', 'благодарность'],
-    on: ['レイ', 'ライ'],
+    on: ['レイ'],
     kun: [],
-    strokes: 5,
-    radical: '示（礻） — знак, указание',
+    /*strokes: 5,
+    radical: '示（礻） — знак, указание',*/
     components: [
-      {symbol: '礻', label: 'алтарь · форма ключа 示'},
-      {symbol: '乚', label: 'вертикальная черта с крюком'},
+      {symbol: '礻', label: 'дух'},
+      {symbol: '乚', label: 'зонтик'},
     ],
   },
+
+  灯: {
+    character: '灯',
+    meanings: ['свет, лампа, фонарь'],
+    on: ['トウ'],
+    kun: ['ひ', 'あかり'],
+    components: [
+      {symbol: '火', label: 'огонь'},
+      {symbol: '丁', label: 'дорога'},
+    ],
+  },
+
+  明: {
+    character: '明',
+    meanings: ['яркий', 'светлый'],
+    on: ['メイ'],
+    kun: ['あかるい'],
+    components: [
+      {symbol: '日', label: 'солнце'},
+      {symbol: '月', label: 'луна'},
+    ],
+  },
+
+    町: {
+    character: '町',
+    meanings: ['город', 'посёлок', 'квартал'],
+    on: ['チョウ'],
+    kun: ['まち'],
+    components: [
+      {symbol: '田', label: 'рисовое поле'},
+      {symbol: '丁', label: 'дорога'},
+    ],
+  },
+
+  電: {
+    character: '電',
+    meanings: ['электричество'],
+    on: ['デン'],
+    kun: [],
+    components: [
+      {symbol: '雨', label: 'дождь'},
+      {symbol: '田', label: 'рисовое поле'},
+      {symbol: '乚', label: 'зонтик'},
+    ],
+  },
+
+  雷: {
+    character: '雷',
+    meanings: ['гроза', 'гром'],
+    on: ['ライ'],
+    kun: ['かみなり'],
+    components: [
+      {symbol: '雨', label: 'дождь'},
+      {symbol: '田', label: 'рисовое поле'},
+    ],
+  },
+
+ 和: {
+    character: '和',
+    meanings: ['гармония', 'мир', 'японский стиль'],
+    on: ['ワ'],
+    kun: ['なごむ', 'やわらぐ', 'なごやか'],
+    readingMeanings: {
+      'なごむ': 'успокаиваться, смягчаться',
+      'やわらぐ': 'успокаиваться, смягчаться',
+      'なごやか': 'мирный, спокойный, мягкий',
+    },
+    components: [
+      {symbol: '禾', label: 'зерно'},
+      {symbol: '口', label: 'рот'},
+    ],
+  },
+  
+
   山: {
     character: '山',
     meanings: ['гора'],
     on: ['サン'],
     kun: ['やま'],
-    strokes: 3,
-    radical: '山 — гора',
     components: [],
   },
+
   獣: {
     character: '獣',
     meanings: ['зверь', 'животное'],
     on: ['ジュウ'],
     kun: ['けもの', 'けだもの'],
-    strokes: 16,
-    radical: '犬 — собака',
     components: [
       {symbol: '⺍', label: 'верхний элемент из трёх черт'},
       {symbol: '田', label: 'рисовое поле'},
