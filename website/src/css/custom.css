@@ -432,3 +432,8 @@ html[data-theme='dark'] .theme-doc-markdown .callout {
 .theme-doc-markdown details.callout.alert[data-callout] > summary::before {
   display: none;
 }
+
+/* Убираем отступ, оставшийся после штатного треугольника. */
+.theme-doc-markdown details.callout.alert[data-callout] > summary {
+  padding-inline-start: 0;
+}

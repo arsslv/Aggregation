@@ -62,7 +62,7 @@ print("Python OK")
 ```
 
 4. Сохранить файл (**Ctrl+S**) и нажать **Run Python File**. 
->Должно выдать `Python OK`.
+>Должно появиться `Python OK`.
 
 #### PyCharm
 
