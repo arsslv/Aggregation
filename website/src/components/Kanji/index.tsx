@@ -70,18 +70,19 @@ function ReadingList({readings}: {readings: readonly string[]}) {
 
   return (
     <>
-      {readings.map((reading, index) => (
-        <span key={reading}>
-          {index > 0 && ' · '}
-          <span lang="ja">{reading}</span>{' '}
-          <button
-            type="button"
-            onClick={() => speak(reading)}
-            aria-label={`Озвучить чтение ${reading}`}>
-            🔊
-          </button>
-        </span>
-      ))}
+      <ul className={styles.bullets}>
+        {readings.map(reading => (
+          <li key={reading}>
+            <span lang="ja">{reading}</span>{' '}
+            <button
+              type="button"
+              onClick={() => speak(reading)}
+              aria-label={`Озвучить чтение ${reading}`}>
+              🔊
+            </button>
+          </li>
+        ))}
+      </ul>
       {message && <div role="status">{message}</div>}
     </>
   );
@@ -98,7 +99,12 @@ export function KanjiCard({id}: {id: KanjiId}) {
         <div lang="ja" className={styles.largeSymbol}>{entry.character}</div>
 
         <dl className={styles.facts}>
-          <div><dt>Значения</dt><dd>{entry.meanings.join(', ')}</dd></div>
+          <div><dt>Значения</dt><dd>
+            <ul className={styles.bullets}>
+              {entry.meanings.map(meaning => (
+                <li key={meaning}>{meaning}</li>
+              ))}
+            </ul></dd></div>
           <div><dt>Онное чтение</dt><dd><ReadingList readings={entry.on} /></dd></div>
           <div><dt>Кунное чтение</dt><dd>
             {entry.kun.length
