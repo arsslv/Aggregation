@@ -114,7 +114,7 @@ export function KanjiCard({id}: {id: KanjiId}) {
       <div className={styles.card}>
         <div lang="ja" className={styles.largeSymbol}>{entry.character}</div>
         <dl className={styles.facts}>
-          <div><dt>Значения</dt><dd>
+          <div><dt>Значение</dt><dd>
             <ul className={styles.bullets}>
               {entry.meanings.map(meaning => (
                 <li key={meaning}>{meaning}</li>
