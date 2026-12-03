@@ -1,0 +1,81 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  margin: 0;
+}
+
+.grid .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: 100%;
+  gap: .4rem;
+  padding: 1rem;
+  border: 1px solid var(--agg-border);
+  border-radius: .85rem;
+  background: var(--agg-panel);
+  color: var(--agg-ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.grid .card:is(:hover, :focus-visible) {
+  border-color: var(--agg-accent);
+  color: var(--agg-ink);
+  text-decoration: none;
+  box-shadow: var(--agg-shadow);
+}
+
+.icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: .3rem;
+  place-items: center;
+  border-radius: .6rem;
+  background: var(--agg-active);
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.description {
+  color: var(--agg-muted);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.arrow {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  color: var(--agg-muted);
+}
+
+.card:is(:hover, :focus-visible) .arrow {
+  color: var(--agg-accent);
+}
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid .card { transition: none; }
+}
