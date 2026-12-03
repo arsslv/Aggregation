@@ -23,7 +23,7 @@ slug: /career/professions/sys-adm/guides/net-access
 >sudo chmod +x /home/olimp1/Загрузки/restrict-nerc.sh
 >```
 
-3.Запустить скрипт:
+3. Запустить скрипт:
 >[!info]- Команда в терминал
 >```bash
 >sudo bash /home/olimp1/Загрузки/restrict-nerc.sh

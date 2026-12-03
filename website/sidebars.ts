@@ -24,20 +24,20 @@ const sidebars: SidebarsConfig = {
           collapsed: true,
           link: {
             type: 'generated-index',
-            slug: '/useful/LLM',
+            slug: 'useful/LLM',
             title: 'LLM',
           },
           customProps: {
-            icon: '',
+            icon: '🤖',
             hideDescription: true,
           },
           items: [
             {
-              type: 'link',
+              type: 'doc',
+              id: 'useful/models',
               label: 'Модели ИИ',
-              href: 'https://arsslv.github.io/Aggregation/img/models.html',
               customProps: {
-                icon: "🤖",
+                icon: "",
                 hideDescription: true,
               },
             },

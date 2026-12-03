@@ -37,12 +37,27 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           rehypePlugins: [rehypeCallouts],
+          editUrl: 'https://github.com/arsslv/Aggregation/tree/main/website/',
         },
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        language: ['ru', 'en'],
+        docsRouteBasePath: '/',
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+      },
     ],
   ],
 
