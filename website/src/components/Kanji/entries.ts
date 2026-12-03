@@ -94,7 +94,416 @@ export const entries = {
       {symbol: '口', label: 'рот'},
     ],
   },
+
+  時: {
+    character: '時',
+    meanings: ['время', 'час', 'момент'],
+    on: ['ジ'],
+    kun: ['とき'],
+    components: [
+      {symbol: '日', label: 'солнце'},
+      {symbol: '寺', label: 'храм'},
+    ],
+  },
+
+  盲: {
+    character: '盲',
+    meanings: ['слепой', 'темнота'],
+    on: ['モウ'],
+    kun: ['めくら'],
+    components: [
+      {symbol: '目', label: 'глаз'},
+      {symbol: '亡', label: 'смерть'},
+    ],
+  },
+
+  娠: {
+    character: '娠',
+    meanings: ['беременеть', 'вынашивать'],
+    on: ['シン'],
+    kun: ['はらむ'],
+    components: [
+      {symbol: '女', label: 'женщина'},
+      {symbol: '辰', label: 'оползень'},
+    ],
+  },
+
+ 燥: {
+    character: '燥',
+    meanings: ['сохнуть, высыхать', 'резвиться, шуметь'],
+    on: ['ソウ'],
+    kun: ['はしゃぐ', 'かわく'],
+    readingMeanings: {
+      'はしゃぐ': 'резвиться, оживляться',
+      'かわく': 'сохнуть, высыхать',
+    },
+    components: [
+      {symbol: '火', label: 'огонь'},
+      {symbol: '喿', label: 'сироп'},
+    ],
+  },
   
+  弊: {
+    character: '弊',
+    meanings: ['зло', 'порок'],
+    on: ['ヘイ'],
+    kun: [],
+    components: [
+      {symbol: '敝', label: 'пингвин'},
+      {symbol: '廾', label: 'двадцать'},
+    ],
+  },
+
+  男: {
+    character: '男',
+    meanings: ['мужчина'],
+    on: ['ダン', 'ナン'],
+    kun: ['おとこ'],
+    components: [
+      {symbol: '田', label: 'рисовое поле'},
+      {symbol: '力', label: 'сила'},
+    ],
+  },
+
+ 荒: {
+    character: '荒',
+    meanings: ['грубый, резкий', 'пустошь'],
+    on: ['コウ'],
+    kun: ['あらい', 'あれる'],
+    readingMeanings: {
+      'あらい': 'грубый, резкий, бурный',
+      'あれる': 'приходить в упадок, запускаться',
+    },
+    components: [
+      {symbol: '艹', label: 'цветы'},
+      {symbol: '亡', label: 'смерть'},
+      {symbol: '川', label: 'река'},
+    ],
+  },
+
+  休: {
+    character: '休',
+    meanings: ['отдых, перерыв'],
+    on: ['キュウ'],
+    kun: ['やす'],
+    components: [
+      {symbol: 'ｲ', label: 'лидер'},
+      {symbol: '木', label: 'дерево'},
+    ],
+  },
+
+  森: {
+    character: '森',
+    meanings: ['лес'],
+    on: ['シン'],
+    kun: ['もり'],
+    components: [
+      {symbol: '木', label: 'дерево'},
+    ],
+  },
+
+  林: {
+    character: '林',
+    meanings: ['лес, роща'],
+    on: ['リン'],
+    kun: ['はやし'],
+    components: [
+      {symbol: '木', label: 'дерево'},
+    ],
+  },
+
+ 出: {
+    character: '出',
+    meanings: ['выход'],
+    on: ['シュツ', 'スイ'],
+    kun: ['でる', 'だす'],
+    readingMeanings: {
+      'でる': 'выходить',
+      'だす': 'выносить, доставать',
+    },
+    components: [
+      {symbol: '山 ', label: 'гора'},
+    ],
+  },
+
+  外: {
+    character: '外',
+    meanings: ['снаружи'],
+    on: ['ガイ'],
+    kun: ['そと', 'ほか'],
+    components: [
+      {symbol: '夕', label: 'вечер'},
+      {symbol: 'ト', label: 'палец на ноге'},
+    ],
+  },
+
+  国: {
+    character: '国',
+    meanings: ['родина', 'земля', 'страна'],
+    on: ['コク'],
+    kun: ['くに'],
+    components: [
+      {symbol: '口', label: 'рот'},
+      {symbol: '王', label: 'король'},
+      {symbol: '丶', label: 'капля'},
+    ],
+  },
+
+  人: {
+    character: '人',
+    meanings: ['человек'],
+    on: ['ニン', 'ジン'],
+    kun: ['ひと'],
+    components: [],
+  },
+
+  方: {
+    character: '方',
+    meanings: ['направление', 'сторона'],
+    on: ['ホウ'],
+    kun: ['かた'],
+    components: [],
+  },
+
+  影: {
+    character: '影',
+    meanings: ['тень'],
+    on: ['エイ'],
+    kun: ['かげ'],
+    components: [
+      {symbol: '日', label: 'солнце'},
+      {symbol: '京', label: 'столица'},
+      {symbol: '彡', label: 'волосы'},
+    ],
+  },
+
+  火: {
+    character: '火',
+    meanings: ['огонь'],
+    on: ['カ'],
+    kun: ['ひ', 'ほ'],
+    components: [],
+  },
+
+  風: {
+    character: '風',
+    meanings: ['ветер'],
+    on: ['フウ'],
+    kun: ['かぜ'],
+    components: [
+      {symbol: '几', label: 'стол'},
+      {symbol: '虫', label: 'насекомое'},
+      {symbol: '丿', label: 'скользить'},
+    ],
+  },
+
+  水: {
+    character: '水',
+    meanings: ['вода'],
+    on: ['スイ'],
+    kun: ['みず'],
+    components: [],
+  },
+
+  土: {
+    character: '土',
+    meanings: ['земля, почва'],
+    on: ['ド', 'ト'],
+    kun: ['つち'],
+    components: [],
+  },
+
+  鳥: {
+    character: '鳥',
+    meanings: ['птица'],
+    on: ['チョウ'],
+    kun: ['とり'],
+    components: [],
+  },
+
+  千: {
+    character: '千',
+    meanings: ['тысяча'],
+    on: ['セン'],
+    kun: ['ち'],
+    components: [],
+  },
+
+  兄: {
+    character: '兄',
+    meanings: ['старший брат'],
+    on: ['ケイ', 'キョウ'],
+    kun: ['あに'],
+    components: [
+      {symbol: '口', label: 'рот'},
+      {symbol: '儿', label: 'ноги'},
+    ],
+  },
+
+  球: {
+    character: '球',
+    meanings: ['мяч', 'сфера', 'шар'],
+    on: ['キュウ'],
+    kun: ['たま'],
+    components: [
+      {symbol: '王', label: 'король'},
+      {symbol: '亠', label: 'крышка'},
+      {symbol: '水', label: 'вода'},
+    ],
+  },
+
+  旋: {
+    character: '旋',
+    meanings: ['вращаться', 'кружиться'],
+    on: ['セン'],
+    kun: ['めぐる'],
+    components: [
+      {symbol: '方', label: 'направление'},
+      {symbol: 'ノ', label: 'пистолет'},
+      {symbol: '疋', label: 'вешалка'},
+    ],
+  },
+
+  螺: {
+    character: '螺',
+    meanings: ['раковина', 'спираль'],
+    on: ['ラ'],
+    kun: ['にし', 'にな'],
+    components: [
+      {symbol: '虫', label: 'насекомое'},
+      {symbol: '田', label: 'рисовое поле'},
+      {symbol: '糸', label: 'нить'},
+    ],
+  },
+
+  丸: {
+    character: '丸',
+    meanings: ['круг'],
+    on: ['ガン'],
+    kun: ['まる'],
+    components: [
+      {symbol: '九', label: 'девять'},
+      {symbol: '丶', label: 'капля'},
+    ],
+  },
+
+  眼: {
+    character: '眼',
+    meanings: ['глазное яблоко', 'взгляд', 'проницательность'],
+    on: ['ガン', 'ゲン'],
+    kun: ['まなこ', 'め'],
+    components: [
+      {symbol: '目', label: 'глаз'},
+      {symbol: '艮', label: 'корень'},
+    ],
+  },
+
+  輪: {
+    character: '輪',
+    meanings: ['колесо', 'круг', 'кольцо'],
+    on: ['リン'],
+    kun: ['わ'],
+    components: [
+      {symbol: '車', label: 'машина'},
+      {symbol: '𠆢', label: 'шляпа'},
+      {symbol: '冊', label: 'книжная полка'},
+    ],
+  },
+
+  読: {
+    character: '読',
+    meanings: ['читать'],
+    on: ['ドク', 'トク', 'トウ'],
+    kun: ['よむ'],
+    components: [
+      {symbol: '言', label: 'сказать'},
+      {symbol: '売', label: 'продать'},
+    ],
+  },
+
+  尾: {
+    character: '尾',
+    meanings: ['хвост', 'конец', 'задняя часть'],
+    on: ['ビ'],
+    kun: ['お'],
+    components: [
+      {symbol: '尸', label: 'флаг'},
+      {symbol: '毛', label: 'мех, шерсть'},
+    ],
+  },
+
+  獣: {
+    character: '獣',
+    meanings: ['зверь', 'животное'],
+    on: ['ジュウ'],
+    kun: ['けもの', 'けだもの', 'しし'],
+    components: [
+      {symbol: '𭕄', label: 'трава'},
+      {symbol: '田', label: 'рисовое поле'},
+      {symbol: '口', label: 'рот'},
+      {symbol: '犬', label: 'собака'},
+    ],
+  },
+
+  写: {
+    character: '写',
+    meanings: ['копировать', 'переписывать', 'фотографировать'],
+    on: ['シャ'],
+    kun: ['うつす'],
+    components: [
+      {symbol: '冖', label: 'лоб'},
+      {symbol: '丂', label: 'нищий'},
+      {symbol: '一', label: 'земля, нижний уровень'},
+    ],
+  },
+
+  川: {
+    character: '川',
+    meanings: ['река'],
+    on: ['セン'],
+    kun: ['かわ', 'がわ'],
+    components: [],
+  },
+
+  入: {
+    character: '入',
+    meanings: ['входить', 'вставлять', 'вход'],
+    on: ['ニュウ'],
+    kun: ['はいる', 'いれる', 'いる'],
+    components: [],
+  },
+
+  大: {
+    character: '大',
+    meanings: ['большой', 'великий'],
+    on: ['ダイ', 'タイ'],
+    kun: ['おお'],
+    components: [],
+  },
+
+  七: {
+    character: '七',
+    meanings: ['семь'],
+    on: ['シチ'],
+    kun: ['なな', 'ななつ', 'なの'],
+    components: [],
+  },
+
+  十: {
+    character: '十',
+    meanings: ['десять'],
+    on: ['ジュウ', 'ジッ'],
+    kun: ['とお'],
+    components: [],
+  },
+
+  月: {
+    character: '月',
+    meanings: ['луна'],
+    on: ['ゲツ', 'ガツ'],
+    kun: ['つき'],
+    components: [],
+  },
 
   山: {
     character: '山',
@@ -104,18 +513,15 @@ export const entries = {
     components: [],
   },
 
-  獣: {
-    character: '獣',
-    meanings: ['зверь', 'животное'],
-    on: ['ジュウ'],
-    kun: ['けもの', 'けだもの'],
-    components: [
-      {symbol: '⺍', label: 'верхний элемент из трёх черт'},
-      {symbol: '田', label: 'рисовое поле'},
-      {symbol: '口', label: 'рот'},
-      {symbol: '犬', label: 'собака'},
-    ],
+  白: {
+    character: '白',
+    meanings: ['белый'],
+    on: ['ハク', 'ビャク'],
+    kun: ['しろ', 'しろい'],
+    components: [],
   },
+
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;

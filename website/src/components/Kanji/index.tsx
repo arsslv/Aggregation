@@ -101,11 +101,18 @@ export function KanjiCard({id}: {id: KanjiId}) {
 
   return (
     <>
-      <p><Link to={`${kanjiPath}/`}>← Все кандзи</Link></p>
+      <nav className={styles.kanjiTrail} aria-label="Хлебные крошки">
+        <Link to="/" aria-label="Главная">⌂</Link>
+        <span aria-hidden="true">›</span>
+        <Link to="/memory">Память</Link>
+        <span aria-hidden="true">›</span>
+        <Link to={`${kanjiPath}/`}>Кандзи</Link>
+        <span aria-hidden="true">›</span>
+        <span lang="ja" aria-current="page">{entry.character}</span>
+      </nav>
 
       <div className={styles.card}>
         <div lang="ja" className={styles.largeSymbol}>{entry.character}</div>
-
         <dl className={styles.facts}>
           <div><dt>Значения</dt><dd>
             <ul className={styles.bullets}>

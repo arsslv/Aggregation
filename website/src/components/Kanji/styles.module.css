@@ -138,3 +138,25 @@
   font-size: .85rem;
   line-height: 1.45;
 }
+
+.kanjiTrail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-block-end: 1rem;
+  color: var(--agg-muted);
+  font-size: .85rem;
+}
+
+.kanjiTrail [aria-current='page'] {
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  background: var(--agg-active);
+  color: var(--agg-accent);
+}
+
+/* Не дублируем штатный домик на страницах с собственной цепочкой. */
+article:has(.kanjiTrail) :global(.theme-doc-breadcrumbs) {
+  display: none;
+}
