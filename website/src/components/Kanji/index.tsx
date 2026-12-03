@@ -28,7 +28,7 @@ export function KanjiGrid() {
 
       <div className={styles.grid}>
         {results.map(([id, entry]) => (
-          <Link key={id} to={`${kanjiPath}/${id}/`} className={styles.tile}>
+          <Link key={id} to={`${kanjiPath}/${entry.character}/`} className={styles.tile}>
             <span lang="ja" className={styles.symbol}>{entry.character}</span>
             <span>{entry.meanings[0]}</span>
           </Link>
@@ -38,24 +38,72 @@ export function KanjiGrid() {
   );
 }
 
+function ReadingList({readings}: {readings: readonly string[]}) {
+  const [message, setMessage] = useState('');
+
+  function speak(reading: string) {
+    setMessage('');
+
+    if (!('speechSynthesis' in window)) {
+      setMessage('Этот браузер не поддерживает озвучивание.');
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    const speech = new SpeechSynthesisUtterance(reading);
+    speech.lang = 'ja-JP';
+
+    const voice = synth.getVoices().find(v => /^ja(?:-|$)/i.test(v.lang));
+    if (voice) speech.voice = voice;
+
+    speech.onerror = event => {
+      if (event.error !== 'canceled' && event.error !== 'interrupted') {
+        setMessage('Не удалось озвучить чтение. Проверь, установлен ли японский голос.');
+      }
+    };
+
+    synth.cancel();
+    synth.speak(speech);
+  }
+
+  if (!readings.length) return <>—</>;
+
+  return (
+    <>
+      {readings.map((reading, index) => (
+        <span key={reading}>
+          {index > 0 && ' · '}
+          <span lang="ja">{reading}</span>{' '}
+          <button
+            type="button"
+            onClick={() => speak(reading)}
+            aria-label={`Озвучить чтение ${reading}`}>
+            🔊
+          </button>
+        </span>
+      ))}
+      {message && <div role="status">{message}</div>}
+    </>
+  );
+}
+
 export function KanjiCard({id}: {id: KanjiId}) {
   const entry = entries[id];
 
   return (
     <>
-      <p><Link 
-      key={id}
-      to={`${kanjiPath}/${entry.character}/`}
-      className={styles.tile}>← Все кандзи</Link></p>
+      <p><Link to={`${kanjiPath}/`}>← Все кандзи</Link></p>
 
       <div className={styles.card}>
         <div lang="ja" className={styles.largeSymbol}>{entry.character}</div>
 
         <dl className={styles.facts}>
           <div><dt>Значения</dt><dd>{entry.meanings.join(', ')}</dd></div>
-          <div><dt>Онное чтение</dt><dd lang="ja">{entry.on.join('、') || '—'}</dd></div>
-          <div><dt>Кунное чтение</dt><dd lang={entry.kun.length ? 'ja' : undefined}>
-            {entry.kun.join('、') || 'Нет общеупотребительного'}
+          <div><dt>Онное чтение</dt><dd><ReadingList readings={entry.on} /></dd></div>
+          <div><dt>Кунное чтение</dt><dd>
+            {entry.kun.length
+              ? <ReadingList readings={entry.kun} />
+              : 'Нет общеупотребительного'}
           </dd></div>
           <div><dt>Количество черт</dt><dd>{entry.strokes}</dd></div>
           <div><dt>Словарный радикал</dt><dd>{entry.radical}</dd></div>
