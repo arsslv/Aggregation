@@ -111,6 +111,7 @@ const sidebars: SidebarsConfig = {
         {type: 'doc', id: 'memory/deutsch', label: 'Немецкий', customProps: {icon: '🇩🇪', hideDescription: true},},
         {type: 'doc', id: 'memory/english', label: 'Английский', customProps: {icon: '🇬🇧', hideDescription: true},},
         {type: 'doc', id: 'memory/french', label: 'Французский', customProps: {icon: '🇫🇷', hideDescription: true},},
+        {type: 'doc', id: 'memory/japan', label: 'Японский', customProps: {icon: '🇯🇵', hideDescription: true},},
         {type: 'doc', id: 'memory/numbers', label: 'Для чисел', customProps: {icon: '🔢', hideDescription: true},},
         {type: 'doc', id: 'memory/myths', label: 'Мифы', customProps: {icon: '🏛️', hideDescription: true},},
       ],
