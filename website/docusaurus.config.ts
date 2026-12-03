@@ -37,6 +37,7 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           rehypePlugins: [rehypeCallouts],
+          editUrl: 'https://github.com/arsslv/Aggregation/tree/main/website/',
         },
         blog: false,
         theme: {
