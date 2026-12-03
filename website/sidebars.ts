@@ -114,6 +114,15 @@ const sidebars: SidebarsConfig = {
         {type: 'doc', id: 'memory/japan', label: 'Японский', customProps: {icon: '🇯🇵', hideDescription: true},},
         {type: 'doc', id: 'memory/numbers', label: 'Для чисел', customProps: {icon: '🔢', hideDescription: true},},
         {type: 'doc', id: 'memory/myths', label: 'Мифы', customProps: {icon: '🏛️', hideDescription: true},},
+        {
+          type: 'doc',
+          id: 'memory/japanese/kanji/index',
+          label: 'Кандзи',
+          customProps: {
+            icon: '字',
+            hideDescription: true,
+          },
+        },
       ],
     },
     {type: 'doc', id: 'poetry', label: 'Стихотворения'},
