@@ -540,6 +540,13 @@ export const entries = {
     ],
   },
 
+  力: {
+    character: '力',
+    meanings: ['сила', 'мощь', 'способность'],
+    on: ['リョク', 'リキ'],
+    kun: ['ちから'],
+    components: [],
+  },
 
 
 } satisfies Record<string, KanjiEntry>;
