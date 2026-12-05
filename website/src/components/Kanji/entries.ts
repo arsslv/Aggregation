@@ -548,6 +548,54 @@ export const entries = {
     components: [],
   },
 
+  工: {
+    character: '工',
+    meanings: ['работа', 'ремесло', 'производство', 'строительство'],
+    on: ['コウ', 'ク'],
+    kun: [],
+    components: [],
+  },
+
+  八: {
+    character: '八',
+    meanings: ['восемь'],
+    on: ['ハチ'],
+    kun: ['や', 'やっつ', 'よう'],
+    components: [],
+  },
+
+  二: {
+    character: '二',
+    meanings: ['два'],
+    on: ['ニ'],
+    kun: ['ふた', 'ふたつ'],
+    components: [],
+  },
+
+  天: {
+    character: '天',
+    meanings: ['небо', 'небеса', 'природа'],
+    on: ['テン'],
+    kun: ['あめ', 'あま'],
+    components: [],
+  },
+
+  照: {
+    character: '照',
+    meanings: ['светить', 'освещать'],
+    on: ['ショウ'],
+    kun: ['てる', 'てらす'],
+    readingMeanings: {
+      'てる': 'светить, сиять',
+      'てらす': 'освещать',
+    },
+    components: [
+      {symbol: '日', label: 'солнце'},
+      {symbol: '召', label: 'Джокер'},
+      {symbol: '灬', label: 'кипеть'},
+    ],
+  },
+
 
 } satisfies Record<string, KanjiEntry>;
 
