@@ -12,6 +12,17 @@ export function KanjiGrid() {
       .some(value => value.toLocaleLowerCase('ru').includes(term)),
   );
 
+  const groups = [
+    {
+      title: 'Простые',
+      items: results.filter(([, entry]) => entry.components.length < 2),
+    },
+    {
+      title: 'Составные',
+      items: results.filter(([, entry]) => entry.components.length >= 2),
+    },
+  ];
+
   return (
     <>
       <label className={styles.search}>
@@ -26,13 +37,24 @@ export function KanjiGrid() {
 
       {results.length === 0 && <p role="status">Ничего не найдено.</p>}
 
-      <div className={styles.grid}>
-        {results.map(([id, entry]) => (
-          <Link key={id} to={`${kanjiPath}/${entry.character}/`} className={styles.tile}>
-            <span lang="ja" className={styles.symbol}>{entry.character}</span>
-          </Link>
-        ))}
-      </div>
+      {groups.map(({title, items}) =>
+        items.length > 0 && (
+          <section key={title}>
+            <h2>{title}</h2>
+
+            <div className={styles.grid}>
+              {items.map(([id, entry]) => (
+                <Link
+                  key={id}
+                  to={`${kanjiPath}/${entry.character}/`}
+                  className={styles.tile}>
+                  <span lang="ja" className={styles.symbol}>{entry.character}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ),
+      )}
     </>
   );
 }
