@@ -1,0 +1,69 @@
+---
+title: Личность и мотивация
+---
+
+# **Личность и мотивация**
+
+- [Как перестать стесняться](https://www.youtube.com/watch?v=Lzm1sSeJh6k);
+- [Как великие лидеры вдохновляют на действие](https://www.youtube.com/watch?v=7B2tFvkOZ0Q);
+- [Ваш язык тела может формировать то, кем вы являетесь](https://www.youtube.com/watch?v=V0d0HF2QpMw);
+- [10 способов улучшить разговор](https://www.youtube.com/watch?v=DZdWXb2_7W4);
+- [Сила страсти и настойчивости](https://www.youtube.com/watch?v=knbVvNB43ms);
+- [How to use your imagination to get anything you want](https://www.youtube.com/watch?v=r34E0pSCLPs);
+- [Does mindfulness really work?](https://www.youtube.com/watch?v=RBg2i7ZsXgk&t=1s);
+- [The billion dollar routine you can copy](https://www.youtube.com/watch?v=ug5URf2AOuc);
+- [How to absorb textbooks like a sponge](https://www.youtube.com/watch?v=Xu7Yqxlc3ec);
+- [Give me 6:43 and I'll make you instantly more attractive](https://www.youtube.com/watch?v=eCgWqeyJFFQ);
+- [Why most people will remain in mediocrity](https://youtu.be/rH94x03Wl-M?si=C9GvIj7-HkF4c0qF);
+- [Habits that lead to huge results](https://youtu.be/0FIejGSLNlI?si=sMfmchsaYcK50Bns);
+- [You will never be lazy again](https://youtu.be/REeROakzwfU?si=FFZtFwifrhmmIfUK);
+- [№1 habit](https://youtu.be/2iPFtZENEq4?si=vvXsx3Om43VCzW2e);
+- [8 powerful habits](https://youtu.be/pqfBofoSawo?si=IRWcBjcBMDP1Q2m5);
+- [Секрет состояния потока](https://youtu.be/Orf7SNP1J0E?si=yInJeJOG4rugafo3);
+- [Как заставить себя действовать](https://youtu.be/QNyUZ4uJvQA?si=gVqOaVZMaYyfmKD7);
+- [Дыхательные практики](https://youtu.be/g9F7-6WKszU?si=YcHux2nyjsF9JW25);
+- [Как читать книги](https://youtu.be/45EiCUTF88I?si=sY4_YaHa432JYQFL);
+- [Выжать из книг максимум (закладки + хайлайтер)](https://youtu.be/nk1DrU-AEC0?si=nVBOfxN9sZul1WNL);
+- [Стать дисциплинированнее](https://youtu.be/RkOJmw15nb4?si=yU0TQZITIH-EcS9N);
+- [Изменить жизнь за 7 дней](https://youtu.be/zhCLcOoO2OU?si=PcDiO29ucp5MubhF);
+- [С нуля до $10 000/месяц](https://youtu.be/Hv-YEHXnbFQ?si=v8zutrfX_-G2HA7z);
+- [Мысль изменила жизнь](https://youtu.be/U_BUR9yhgGI?si=ellIPEZxDxBisdQ3);
+- [Как тренировать мозг](https://youtu.be/ddVAB2ohMGU?si=vnRATPmuG2-SSk_P);
+- [when I did this exercise I made 50k in less than 24 hours... (the REAL flow state)](https://youtu.be/g65ZM8__I3s?si=aRKdH60TP8vBnsX8);
+- [How I Study 12 Hours a Day With 100% Focus](https://youtu.be/eP8JhBvJu0k?si=C7HCgaMP6VXTAS7J);
+- [You're Seeing This Video Because It's Time to Wake Up](https://youtu.be/0F-Am37jehU?si=qeFpI_Gy8CzsBaVq);
+- [This Story Will Break Your Ego & Return Your Spontaneity](https://youtu.be/kVUucq5PzkU?si=JVtNOIkakh4K8-Z1);
+- [Focusing Your Unconscious Mind: Learn Hard Concepts Intuitively (And Forever)](https://youtu.be/Dm68uFy6gus?si=L2mGOca2Eaols9cc);
+- [This Video Will Save You 9+ Years Of Your Life In 6 Minutes](https://youtu.be/oUoxlF_s7wk?si=4Q4HphtMTYZwmdUV);
+- [How to do ACTIVE RECALL Effectively?](https://youtu.be/IyvlgRf7u3Y?si=aSOrdcNk8u6xJt3R);
+- [How To Train Yourself To Be A Genius](https://youtu.be/3znAl0QH1eE?si=iEDsNSgSIgIA9aNg);
+- [My Biggest Studying Mistake - The Feynman Technique](https://youtu.be/IDB_3S1ezsc?si=EC5qpRgE2X4eaK7u);
+- [How to BE A MAN: essential and performative masculinity](https://youtu.be/92z27GM0BnE?si=8YHPEnkrOQcmbIe2);
+- [The Breath of Life: Never Have A Bad Day Again](https://youtu.be/qd_4LmBZrVM?si=6KA0v8tz498KB7vh);
+- [3 INTENSELY POWERFUL Practices to Train Your Brain](https://youtu.be/GQSK6ghvfUw?si=CqOsw2JCsKfQkbo6);
+- [How to Fix Your Mindset](https://youtu.be/Kyn5SHf22hE?si=sWEev-By0bcUFJjg);
+- [This Graph Changed My Life](https://youtu.be/HdJwHx-QofA?si=D0OQeT7xJQ5u1M6m);
+- [DOPAMINE DETOX: Reset Your Mind in 1 Day](https://youtu.be/UgYFLwUPSYU?si=fiBBG4L9AaVXe9On);
+- [How to know your life purpose in 5 minutes](https://youtu.be/vVsXO9brK7M?si=xOwJKP-Dgi-oHcGy);
+- [How to enter ‘flow state’ on command](https://youtu.be/znwUCNrjpD4?si=mMVTbBEUAG750uVg);
+- [This Is For All Those Who Walk Alone](https://youtu.be/TR6rgiqZq1Y?si=lqAVlNPF3W1JyyOI);
+- [4 БИОХАКА На Каждый День](https://youtu.be/zTS9_s3w5uo?si=pGT_RiaQOjhaO04Q);
+- [Шишковидная железа: наслаждение гораздо большее, чем что-либо еще](https://youtu.be/sHf-9_OHAzE?si=0Wm9_t1wLVpTpzmH);
+- [Как учиться лучше всех? / Метод осознанной практики](https://youtu.be/5Ue60Oi0udo?si=Qh3y8-xcOIsC8zHS);
+- [Dr. Joe Dispenza - Learn How to Reprogram Your Mind](https://youtu.be/rXGDAq6FnXo?si=xQBBc0-68AFENJE2);
+- [Why I'm able to study 70+ hours a week and not burn out (how to stay efficient)](https://youtu.be/FARXrLsBNJY?si=Fpzk2E4Evh0kM4VN);
+- [The Quickest Way To Regain Your Energy Without Caffeine](https://youtu.be/1ilWAMCNBW8?si=cmU4aQPt_vIneq0W);
+- [Earl Nightingale - WINNERS ATTITUDE](https://youtu.be/TApxX1Tbo6w?si=8gqepn5oziacWZmq);
+- [Hack Your Brain With Elaborate Coping Mechanisms](https://youtu.be/XUZ9VATeF_4?si=2inU0iCwmmF9m4zh);
+- [DOPAMINE DETOX: Trick Your Brain To Love Doing Hard Things](https://youtu.be/_vcGF3HqZXg?si=WLCwoDEAOJoXXGdU);
+- [How To Unlock Insane Focus On Command](https://youtu.be/l86xggdQcKQ?si=ImYgzplmqKo9u5G_);
+- [Jordan Peterson Teaches a Shy Kid How to Communicate](https://youtu.be/Fnt6P7Rnho8?si=tv1drwb5DdAE7ZnU);
+- [Делай это, и 50% тревожности уйдет!](https://youtu.be/jLMkyCI_AtY?si=lXy5vcIE5_-aTQaB);
+- [Neville Goddard | How To Use Your IMAGINATION To Get Anything You Want](https://youtu.be/r34E0pSCLPs?si=Dk-H0aDo8tFvYpPB);
+- [Neville Goddard Once You Do This You Will Manifest It After 2 days](https://youtu.be/wCQDH88-_rw?si=iybYe3Ue1nL-2Qcv);
+- [I Did Andrew Huberman’s Routine For 14 Days (Brain hacking without nootropics)](https://youtu.be/Nnuj-tBkQUc?si=xZqhP7ko3XZ4hNL1);
+- [The Danger of Active Recall](https://youtu.be/96VbRWUPAA0?si=LzIjYxA0GoBEXT1I);
+- [Полная Перезагрузка Мозга за 7 Дней - Что творит Дофамин](https://youtu.be/56s6S3HZD4E?si=9t1cp1Ns3TNNshEt);
+- [The first 20 hours -- how to learn anything | Josh Kaufman](https://www.youtube.com/watch?v=5MgBikgcWnY);
+- [How to learn anything fast | Dr. Andrew Huberman](https://www.youtube.com/watch?v=RvZiOrZwjDk);
+- [6 secrets to learning faster, backed by neuroscience | Lila Landowski ](https://www.youtube.com/watch?v=kKvK2foOTJM).

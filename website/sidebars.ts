@@ -55,10 +55,119 @@ const sidebars: SidebarsConfig = {
             },
           ],
         },
-        {type: 'doc', id: 'useful/general_links', label: 'Ссылки', customProps: {icon: '🔗', hideDescription: true},},
-        {type: 'doc', id: 'useful/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true},},
-        {type: 'doc', id: 'useful/citations', label: 'Цитаты', customProps: {icon: '💭', hideDescription: true},},
-        {type: 'doc', id: 'useful/other', label: 'Разное', customProps: {icon: '📌', hideDescription: true},},
+        {
+        type: 'category',
+        label: 'Ссылки',
+        collapsed: true,
+        link: {
+          type: 'generated-index',
+          slug: '/useful/general_links',
+          title: 'Ссылки',
+        },
+        customProps: {icon: '🔗', hideDescription: true},
+        items: [
+          {
+            type: 'category',
+            label: 'IT',
+            collapsed: true,
+            link: {type: 'generated-index', slug: '/useful/general_links/IT', title: 'IT'},
+            customProps: {icon: '💻', hideDescription: true},
+            items: [
+              {type: 'doc', id: 'useful/general_links/IT/materials', label: 'Материалы', customProps: {icon: '📄', hideDescription: true}},
+              {type: 'doc', id: 'useful/general_links/IT/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true}},
+            ],
+          },
+          {
+            type: 'category',
+            label: 'Спорт',
+            collapsed: true,
+            link: {type: 'generated-index', slug: '/useful/general_links/sport', title: 'Спорт'},
+            customProps: {icon: '🏅', hideDescription: true},
+            items: [
+              {type: 'doc', id: 'useful/general_links/sport/materials', label: 'Материалы', customProps: {icon: '📄', hideDescription: true}},
+              {type: 'doc', id: 'useful/general_links/sport/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true}},
+            ],
+          },
+          {
+            type: 'category',
+            label: 'Полезные инструменты',
+            collapsed: true,
+            link: {type: 'generated-index', slug: '/useful/general_links/tools', title: 'Полезные инструменты'},
+            customProps: {icon: '🛠️', hideDescription: true},
+            items: [
+              {type: 'doc', id: 'useful/general_links/tools/materials', label: 'Материалы', customProps: {icon: '📄', hideDescription: true}},
+              {type: 'doc', id: 'useful/general_links/tools/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true}},
+            ],
+          },
+          {
+            type: 'doc',
+            id: 'useful/general_links/repo',
+            label: 'Git-репозитории',
+            customProps: {
+              icon: '🗂️', 
+              hideDescription: true,
+            },
+          },
+          {
+            type: 'category',
+            label: 'Речь',
+            collapsed: true,
+            link: {type: 'generated-index', slug: '/useful/general_links/speech', title: 'Речь'},
+            customProps: {icon: '🎤', hideDescription: true},
+            items: [
+              {type: 'doc', id: 'useful/general_links/speech/materials', label: 'Материалы', customProps: {icon: '📄', hideDescription: true}},
+              {type: 'doc', id: 'useful/general_links/speech/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true}},
+            ],
+          },
+          {
+            type: 'category',
+            label: 'Поиск работы',
+            collapsed: true,
+            link: {type: 'generated-index', slug: '/useful/general_links/jobs', title: 'Поиск работы'},
+            customProps: {icon: '💼', hideDescription: true},
+            items: [
+              {type: 'doc', id: 'useful/general_links/jobs/find_jobs', label: 'Резюме и вакансии', customProps: {icon: '📝', hideDescription: true}},
+              {type: 'doc', id: 'useful/general_links/jobs/companies', label: 'Компании для отклика', customProps: {icon: '🏢', hideDescription: true}},
+            ],
+          },
+          {
+            type: 'doc',
+            id: 'useful/general_links/articles',
+            label: 'Статьи',
+            customProps: {
+              icon: '📰', 
+              hideDescription: true,
+            },
+          },
+          {
+            type: 'doc',
+            id: 'useful/general_links/lectures',
+            label: 'Лекции и кругозор',
+            customProps: {
+              icon: '🎙️', 
+              hideDescription: true,
+            },
+          },
+          {
+            type: 'doc',
+            id: 'useful/general_links/motivation',
+            label: 'Личность и мотивация',
+            customProps: {
+              icon: '🚀', 
+              hideDescription: true,
+            },
+          },
+          {
+            type: 'doc',
+            id: 'useful/general_links/meditations',
+            label: 'Медитации',
+            customProps: {
+              icon: '🧘', 
+              hideDescription: true,
+            },
+          },
+        ],
+      },
         {
           type: 'category',
           label: 'LLM',
@@ -84,6 +193,8 @@ const sidebars: SidebarsConfig = {
             },
           ],
         },
+        {type: 'doc', id: 'useful/citations', label: 'Цитаты', customProps: {icon: '💭', hideDescription: true},},
+        {type: 'doc', id: 'useful/other', label: 'Разное', customProps: {icon: '📌', hideDescription: true},},
       ],
     },
     {
@@ -165,7 +276,6 @@ const sidebars: SidebarsConfig = {
         },
       ],
     },
-    {type: 'doc', id: 'poetry', label: 'Стихотворения'},
     {
       type: 'category',
       label: 'Карьера',
@@ -271,6 +381,7 @@ const sidebars: SidebarsConfig = {
         {type: 'doc', id: 'courses/done', label: 'Пройденные курсы', customProps: {icon: '✅', hideDescription: true},},
       ],
     },
+    {type: 'doc', id: 'poetry', label: 'Стихотворения'},
   ],
 };
 
