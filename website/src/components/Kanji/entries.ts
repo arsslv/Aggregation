@@ -199,6 +199,8 @@ export const entries = {
     kun: ['もり'],
     components: [
       {symbol: '木', label: 'дерево'},
+      {symbol: '木', label: 'дерево'},
+      {symbol: '木', label: 'дерево'},
     ],
   },
 
@@ -208,6 +210,7 @@ export const entries = {
     on: ['リン'],
     kun: ['はやし'],
     components: [
+      {symbol: '木', label: 'дерево'},
       {symbol: '木', label: 'дерево'},
     ],
   },
@@ -222,6 +225,7 @@ export const entries = {
       'だす': 'выносить, доставать',
     },
     components: [
+      {symbol: '山 ', label: 'гора'},
       {symbol: '山 ', label: 'гора'},
     ],
   },
