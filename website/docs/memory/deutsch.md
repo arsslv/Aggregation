@@ -39,4 +39,10 @@ title: Немецкий
 - der Abgrund — пропасть, бездна;
 - jemandem auffallen — бросаться кому то в глаза;
 - seinen Lauf nehmen — идти своим ходом, чередом;
-- sterben — умирать.
+- sterben — умирать;
+- fehlen — не доставать, не хватать;
+- glauben — верить, полагать;
+- vorüberziehen — проходить мимо, проплывать;
+- müde — усталый, уставший;
+- halten — держать, выдержать;
+- gefallen — нравиться.
