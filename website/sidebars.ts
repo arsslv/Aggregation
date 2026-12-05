@@ -2,22 +2,63 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
   mainSidebar: [
-    {
-      type: 'category',
-      label: 'Полезное',
-      collapsed: true,
-      link: {
-        type: 'generated-index',
-        slug: '/useful',
-        title: 'Полезное'
-      },
-      items: [
+      {
+        type: 'category',
+        label: 'Полезное',
+        collapsed: true,
+        link: {
+          type: 'generated-index',
+          slug: '/useful',
+          title: 'Полезное'
+        },
+        items: [
+          {
+            type: 'category', 
+            label: 'Лайфхаки',
+            collapsed: true, 
+            link: {
+              type: 'generated-index', 
+              slug: 'useful/lifehacks',
+              title: 'Лайфхаки',
+          }, 
+          customProps: {
+            icon: '💡',
+            hideDescription: true, 
+          }, 
+          items: [
+            {
+              type: 'doc',
+              id: 'useful/lifehacks/personal',
+              label: 'Личность и мотивация',
+              customProps: {
+                icon: '🏃‍♂️', 
+                hideDescription: true,
+              },
+            },
+            {
+              type: 'doc',
+              id: 'useful/lifehacks/health',
+              label: 'Здоровье',
+              customProps: {
+                icon: '🍎', 
+                hideDescription: true,
+              },
+            },
+            {
+              type: 'doc',
+              id: 'useful/lifehacks/other_lifehacks',
+              label: 'Другие полезности',
+              customProps: {
+                icon: '⚡', 
+                hideDescription: true,
+              },
+            },
+          ],
+        },
         {type: 'doc', id: 'useful/general_links', label: 'Ссылки', customProps: {icon: '🔗', hideDescription: true},},
         {type: 'doc', id: 'useful/videos', label: 'Видео', customProps: {icon: '🎬', hideDescription: true},},
         {type: 'doc', id: 'useful/citations', label: 'Цитаты', customProps: {icon: '💭', hideDescription: true},},
-        {type: 'doc', id: 'useful/lifehacks', label: 'Лайфхаки', customProps: {icon: '💡', hideDescription: true},},
         {type: 'doc', id: 'useful/other', label: 'Разное', customProps: {icon: '📌', hideDescription: true},},
-        {type: 'doc', id: 'useful/linux_info', label: 'Инфа по Linux для сайта', customProps: {icon: '🐧', hideDescription: true},},
         {
           type: 'category',
           label: 'LLM',
