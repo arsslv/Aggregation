@@ -600,6 +600,21 @@ export const entries = {
     ],
   },
 
+  女: {
+    character: '女',
+    meanings: ['женщина', 'женский'],
+    on: ['ジョ', 'ニョ', 'ニョウ'],
+    kun: ['おんな'],
+    components: [],
+  },
+
+  刀: {
+    character: '刀',
+    meanings: ['меч', 'нож', 'клинок'],
+    on: ['トウ'],
+    kun: ['かたな'],
+    components: [],
+  },
 
 } satisfies Record<string, KanjiEntry>;
 
