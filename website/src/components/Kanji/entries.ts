@@ -616,6 +616,83 @@ export const entries = {
     components: [],
   },
 
+  神: {
+    character: '神',
+    meanings: ['бог', 'божество', 'дух'],
+    on: ['シン', 'ジン'],
+    kun: ['かみ'],
+    components: [
+      {symbol: 'ネ', label: 'дух'},
+      {symbol: '申', label: 'скромный'},
+    ],
+  },
+
+  下: {
+    character: '下',
+    meanings: ['низ', 'под', 'спускаться'],
+    on: ['カ'],
+    kun: ['した', 'しも', 'もと', 'おりる', 'おろす', 'さげる', 'さがる', 'くだる'],
+    readingMeanings: {
+      'した': 'низ, под',
+      'しも': 'нижняя часть',
+      'もと': 'под, у основания',
+      'おりる': 'спускаться',
+      'おろす': 'спускаться',
+      'さげる': 'опускать, опускаться, падать',
+      'さがる': 'опускать, опускаться, падать',
+      'くだる': 'спускаться, опускать',
+    },
+    components: [
+      {symbol: '一', label: 'земля, нижний уровень'},
+      {symbol: 'ト', label: 'палец на ноге'},
+    ],
+  },
+
+  口: {
+    character: '口',
+    meanings: ['рот', 'отверстие'],
+    on: ['コウ', 'ク'],
+    kun: ['くち'],
+    components: [],
+  },  
+
+  一: {
+    character: '一',
+    meanings: ['один'],
+    on: ['イチ', 'イツ'],
+    kun: ['ひと'],
+    components: [],
+  },  
+
+  三: {
+    character: '三',
+    meanings: ['три'],
+    on: ['サン'],
+    kun: ['みっつ'],
+    components: [
+      {symbol: '二', label: 'два'},
+      {symbol: '一', label: 'земля, нижний уровень'},
+    ],
+  },  
+
+  又: {
+    character: '又',
+    meanings: ['снова', 'опять', 'также'],
+    on: ['ユウ'],
+    kun: ['また'],
+    components: [],
+  },  
+
+  文: {
+    character: '文',
+    meanings: ['текст', 'письменность'],
+    on: ['ブン', 'モン'],
+    kun: ['ふみ'],
+    components: [],
+  },  
+
+  
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;
