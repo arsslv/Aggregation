@@ -165,6 +165,12 @@ export function KanjiCard({id}: {id: KanjiId}) {
             </ul>
           </section>
         )}
+        {entry.note?.trim() && (
+          <aside className={styles.note} aria-label="Примечание">
+            <strong>Примечание</strong>
+            <p>{entry.note}</p>
+          </aside>
+        )}
       </div>
     </>
   );

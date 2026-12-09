@@ -7,6 +7,7 @@ export type KanjiEntry = {
   radical: string;*/
   components: {symbol: string; label: string}[];
   readingMeanings?: Record<string, string>;
+  note?: string;
 };
 
 export const entries = {
@@ -499,6 +500,7 @@ export const entries = {
     on: ['ジュウ', 'ジッ'],
     kun: ['とお'],
     components: [],
+    note: 'В ジッ маленький ッ — это сокуон (促音).\n\nНе читается как отдельный "tsu", а обозначает резкую паузу / толчок в горле в конце слова.'
   },
 
   月: {
@@ -550,6 +552,7 @@ export const entries = {
     on: ['リョク', 'リキ'],
     kun: ['ちから'],
     components: [],
+    note: '力 похож на знак катаканы カ (слог «ka»).',
   },
 
   工: {
@@ -566,6 +569,7 @@ export const entries = {
     on: ['ハチ'],
     kun: ['や', 'やっつ', 'よう'],
     components: [],
+    note: 'В やっつ маленький っ — это сокуон (促音).\n\nНе читается как отдельный "tsu", а обозначает паузу/удвоение следующего согласного.'
   },
 
   二: {
@@ -691,7 +695,98 @@ export const entries = {
     components: [],
   },  
 
+  中: {
+    character: '中',
+    meanings: ['внутри', 'в середине', 'в процессе'],
+    on: ['チュウ', 'ジュウ'],
+    kun: ['なか'],
+    components: [],
+  },  
+
+  日: {
+    character: '日',
+    meanings: ['день', 'солнце'],
+    on: ['ニチ', 'ジツ'],
+    kun: ['ひ', 'か'],
+    components: [],
+  },  
+
+  田: {
+    character: '田',
+    meanings: ['рисовое поле'],
+    on: ['デン'],
+    kun: ['た'],
+    components: [],
+  },  
+
+  五: {
+    character: '五',
+    meanings: ['пять'],
+    on: ['ゴ'],
+    kun: ['いつ', 'いつつ'],
+    components: [],
+  },
+
+  立: {
+    character: '立',
+    meanings: ['стоять', 'вставать', 'устанавливать'],
+    on: ['リツ'],
+    kun: ['たつ', 'たてる'],
+    components: [],
+    readingMeanings: {
+      'たつ': 'вставать, стоять',
+      'たてる': 'ставить, возводить',
+    },
+  },
+
+  玉: {
+    character: '玉',
+    meanings: ['драгоценный камень', 'нефрит/яшма', 'шар'],
+    on: ['ギョク'],
+    kun: ['たま'],
+    components: [
+      {symbol: '王', label: 'король'},
+      {symbol: '丶', label: 'капля'},
+    ],
+  },  
+
+  才: {
+    character: '才',
+    meanings: ['талант', 'способность'],
+    on: ['サイ'],
+    kun: ['ざえ', 'かど'],
+    components: [
+      {symbol: '十', label: 'крест'},
+      {symbol: '丿', label: 'скользить'},
+    ],
+    readingMeanings: {
+      'ざえ': 'способность, умение, мастерство',
+      'かど': 'талант, одарённость',
+    },
+    note: '才 похож на знак катаканы オ (гласная «о»).\n\n十 («десять») указан как радикал (для удобства запоминания), как отдельный кандзи он переводится «десять».',
+  },  
   
+  音: {
+    character: '音',
+    meanings: ['звук'],
+    on: ['オン'],
+    kun: ['おと', 'ね'],
+    components: [
+      {symbol: '立', label: 'стоять'},
+      {symbol: '日', label: 'солнце'},
+    ],
+  },  
+
+  促: {
+    character: '促',
+    meanings: ['побуждать', 'стимулировать', 'торопить', 'ускорять'],
+    on: ['ソク'],
+    kun: ['うながす'],
+    components: [
+      {symbol: 'ｲ', label: 'лидер'},
+      {symbol: '足', label: 'стопа'},
+    ],
+  },  
 
 } satisfies Record<string, KanjiEntry>;
 
