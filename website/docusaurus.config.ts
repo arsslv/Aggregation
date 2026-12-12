@@ -79,6 +79,11 @@ const config: Config = {
       },
       items: [
         {
+          to: '/pomodoro/stats/',
+          label: 'Pomodoro',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/arsslv/Aggregation',
           label: 'GitHub',
           position: 'right',
