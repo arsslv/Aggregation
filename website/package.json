@@ -27,6 +27,7 @@
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "recharts": "^3.11.3",
     "rehype-callouts": "^2.2.0"
   },
   "devDependencies": {
