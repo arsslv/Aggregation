@@ -31,6 +31,13 @@ export function getPhaseDurationMs(
   }
 }
 
+export const MAX_ACTIVITY_LENGTH = 80;
+
+export function normalizeActivityName(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/\s+/g, ' ').trim().slice(0, MAX_ACTIVITY_LENGTH);
+}
+
 export function createInitialTimerState(
   settings: PomodoroSettings = DEFAULT_SETTINGS,
 ): PomodoroTimerState {
@@ -41,6 +48,7 @@ export function createInitialTimerState(
     endsAt: null,
     activeSegmentId: null,
     activeSegmentStartedAt: null,
+    activity: '',
     completedFocusCycles: 0,
   };
 }
@@ -56,18 +64,33 @@ export function generateSegmentId(): string {
   return `seg-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-function isValidSegment(item: unknown): item is FocusSegment {
-  if (!item || typeof item !== 'object') return false;
+function sanitizeSegment(item: unknown): FocusSegment | null {
+  if (!item || typeof item !== 'object') return null;
   const candidate = item as Record<string, unknown>;
-  return (
-    typeof candidate.id === 'string' &&
-    candidate.id.length > 0 &&
-    typeof candidate.startedAt === 'number' &&
-    Number.isFinite(candidate.startedAt) &&
-    typeof candidate.endedAt === 'number' &&
-    Number.isFinite(candidate.endedAt) &&
-    candidate.endedAt > candidate.startedAt
-  );
+  if (
+    typeof candidate.id !== 'string' ||
+    candidate.id.length === 0 ||
+    typeof candidate.startedAt !== 'number' ||
+    !Number.isFinite(candidate.startedAt) ||
+    typeof candidate.endedAt !== 'number' ||
+    !Number.isFinite(candidate.endedAt) ||
+    candidate.endedAt <= candidate.startedAt
+  ) {
+    return null;
+  }
+  const activity = normalizeActivityName(candidate.activity);
+  return activity
+    ? {
+        id: candidate.id,
+        startedAt: candidate.startedAt,
+        endedAt: candidate.endedAt,
+        activity,
+      }
+    : {
+        id: candidate.id,
+        startedAt: candidate.startedAt,
+        endedAt: candidate.endedAt,
+      };
 }
 
 export function loadHistory(): FocusSegment[] {
@@ -78,7 +101,8 @@ export function loadHistory(): FocusSegment[] {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .filter(isValidSegment)
+      .map(sanitizeSegment)
+      .filter((item): item is FocusSegment => item !== null)
       .sort((a, b) => a.startedAt - b.startedAt);
   } catch {
     return [];
@@ -111,9 +135,37 @@ export function appendFocusSegment(segment: FocusSegment): {
   if (current.some(item => item.id === segment.id)) {
     return {added: false, history: current};
   }
-  const next = [...current, segment].sort((a, b) => a.startedAt - b.startedAt);
+  const activity = normalizeActivityName(segment.activity);
+  const cleanSegment: FocusSegment = activity
+    ? {
+        id: segment.id,
+        startedAt: segment.startedAt,
+        endedAt: segment.endedAt,
+        activity,
+      }
+    : {
+        id: segment.id,
+        startedAt: segment.startedAt,
+        endedAt: segment.endedAt,
+      };
+  const next = [...current, cleanSegment].sort((a, b) => a.startedAt - b.startedAt);
   saveHistory(next);
   return {added: true, history: next};
+}
+
+export function updateFocusSegmentActivity(id: string, rawActivity: string): FocusSegment[] {
+  const current = loadHistory();
+  const activity = normalizeActivityName(rawActivity);
+  const next = current.map(item => {
+    if (item.id !== id) return item;
+    if (activity) {
+      return {...item, activity};
+    }
+    const {activity: _removed, ...rest} = item;
+    return rest;
+  });
+  saveHistory(next);
+  return next;
 }
 
 export function deleteFocusSegment(id: string): FocusSegment[] {
@@ -147,7 +199,9 @@ export function mergeImportedSegments(rawJson: string): {
     throw new Error('Ожидался JSON-массив отрезков фокуса или объект с полем segments.');
   }
 
-  const valid = list.filter(isValidSegment).filter(s => s.endedAt - s.startedAt >= MIN_SEGMENT_MS);
+  const valid = list
+    .map(sanitizeSegment)
+    .filter((s): s is FocusSegment => s !== null && s.endedAt - s.startedAt >= MIN_SEGMENT_MS);
   const existing = loadHistory();
   const seenIds = new Set(existing.map(item => item.id));
   const seenRanges = new Set(existing.map(item => `${item.startedAt}:${item.endedAt}`));
@@ -239,6 +293,7 @@ export function loadTimerState(settings: PomodoroSettings): PomodoroTimerState {
         typeof parsed.activeSegmentStartedAt === 'number' && Number.isFinite(parsed.activeSegmentStartedAt)
           ? parsed.activeSegmentStartedAt
           : null,
+      activity: normalizeActivityName(parsed.activity),
       completedFocusCycles:
         typeof parsed.completedFocusCycles === 'number' && Number.isFinite(parsed.completedFocusCycles)
           ? Math.max(0, Math.floor(parsed.completedFocusCycles))

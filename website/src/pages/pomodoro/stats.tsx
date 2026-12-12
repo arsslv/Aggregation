@@ -13,16 +13,23 @@ import {
 } from 'recharts';
 import {usePomodoro} from '@site/src/components/Pomodoro/PomodoroContext';
 import {
+  UNTAGGED_ACTIVITY_LABEL,
   buildPomodoroAnalytics,
   formatFullDate,
   formatHourRange,
   formatMinutesRu,
   formatTimeStamp,
   generateDemoSegments,
+  normalizeActivityKey,
   pad2,
   toLocalDateKey,
 } from '@site/src/lib/pomodoro/analytics';
-import type {DailyStat, HourlyAverageStat, StatsPeriod} from '@site/src/lib/pomodoro/types';
+import type {
+  ActivityStat,
+  DailyStat,
+  HourlyAverageStat,
+  StatsPeriod,
+} from '@site/src/lib/pomodoro/types';
 import styles from './stats.module.css';
 
 const PERIOD_OPTIONS: Array<{value: StatsPeriod; label: string}> = [
@@ -81,10 +88,33 @@ function HourlyTooltip({
   );
 }
 
+function ActivityTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean;
+  payload?: Array<{payload: ActivityStat}>;
+}) {
+  if (!active || !payload?.length) return null;
+  const item = payload[0].payload;
+  return (
+    <div className={styles.tooltip}>
+      <strong>{item.label}</strong>
+      <div>
+        Фокус: {formatMinutesRu(item.totalMinutes)} ({item.sharePercent}%)
+      </div>
+      <div className={styles.tooltipMuted}>
+        {item.totalHours} ч · отрезков: {item.segmentsCount}
+      </div>
+    </div>
+  );
+}
+
 function PomodoroStatsContent() {
   const {
     hydrated,
     history,
+    updateSegmentActivity,
     removeSegment,
     clearHistory,
     importHistoryJson,
@@ -92,8 +122,11 @@ function PomodoroStatsContent() {
   } = usePomodoro();
 
   const [period, setPeriod] = useState<StatsPeriod>('14d');
+  const [activityFilter, setActivityFilter] = useState<string | null>(null);
   const [demoMode, setDemoMode] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingDraft, setEditingDraft] = useState('');
   const [hoveredCell, setHoveredCell] = useState<{
     dateLabel: string;
     hour: number;
@@ -104,15 +137,34 @@ function PomodoroStatsContent() {
   const demoSegments = useMemo(() => (demoMode ? generateDemoSegments() : []), [demoMode]);
   const activeSegments = demoMode ? demoSegments : history;
 
-  const analytics = useMemo(
+  // Unfiltered analytics for the period (used to render the full activity breakdown & filter chips)
+  const overallAnalytics = useMemo(
     () => buildPomodoroAnalytics(activeSegments, period),
     [activeSegments, period],
   );
 
-  const recentSegments = useMemo(
-    () => [...activeSegments].sort((a, b) => b.startedAt - a.startedAt).slice(0, 25),
-    [activeSegments],
+  // Filtered analytics when a specific activity is selected
+  const analytics = useMemo(
+    () =>
+      activityFilter === null
+        ? overallAnalytics
+        : buildPomodoroAnalytics(activeSegments, period, new Date(), activityFilter),
+    [overallAnalytics, activeSegments, period, activityFilter],
   );
+
+  const selectedActivityLabel = useMemo(() => {
+    if (activityFilter === null) return null;
+    const match = overallAnalytics.activities.find(item => item.key === activityFilter);
+    return match ? match.label : activityFilter || UNTAGGED_ACTIVITY_LABEL;
+  }, [activityFilter, overallAnalytics.activities]);
+
+  const recentSegments = useMemo(() => {
+    const base =
+      activityFilter === null
+        ? activeSegments
+        : activeSegments.filter(seg => normalizeActivityKey(seg.activity) === activityFilter);
+    return [...base].sort((a, b) => b.startedAt - a.startedAt).slice(0, 25);
+  }, [activeSegments, activityFilter]);
 
   function handleExport() {
     const payload = {
@@ -202,6 +254,8 @@ function PomodoroStatsContent() {
               aria-pressed={demoMode}
               onClick={() => {
                 setDemoMode(prev => !prev);
+                setActivityFilter(null);
+                setEditingId(null);
                 setStatusMsg(null);
               }}>
               {demoMode ? 'Вернуться к моим данным' : 'Демо-данные'}
@@ -235,6 +289,20 @@ function PomodoroStatsContent() {
         <p className={styles.statusNotice} role="status">
           {statusMsg}
         </p>
+      )}
+
+      {selectedActivityLabel && (
+        <aside className={styles.filterBanner} role="status">
+          <span>
+            Фильтр по деятельности: <strong>{selectedActivityLabel}</strong>
+          </span>
+          <button
+            type="button"
+            className={styles.actionBtn}
+            onClick={() => setActivityFilter(null)}>
+            Показать все задачи
+          </button>
+        </aside>
       )}
 
       {/* Summary KPI cards */}
@@ -279,6 +347,132 @@ function PomodoroStatsContent() {
               : 'Утро / День / Вечер / Ночь'}
           </span>
         </article>
+
+        <article className={styles.kpiCard}>
+          <span className={styles.kpiLabel}>Главная деятельность</span>
+          <strong className={styles.kpiValue} title={overallAnalytics.summary.topActivity?.label}>
+            {overallAnalytics.summary.topActivity
+              ? overallAnalytics.summary.topActivity.label
+              : '—'}
+          </strong>
+          <span className={styles.kpiHint}>
+            {overallAnalytics.summary.topActivity
+              ? `${formatMinutesRu(overallAnalytics.summary.topActivity.totalMinutes)} · ${overallAnalytics.summary.topActivity.sharePercent}% периода`
+              : 'Укажи задачу в таймере перед стартом'}
+          </span>
+        </article>
+      </section>
+
+      {/* Activity breakdown */}
+      <section className={styles.card} aria-labelledby="activities-chart-heading">
+        <div className={styles.cardHeader}>
+          <div>
+            <h2 id="activities-chart-heading">Распределение по видам деятельности</h2>
+            <p className={styles.muted}>
+              На какие задачи ушло больше всего концентрации за выбранный период. Нажми на любую
+              деятельность, чтобы отфильтровать графики и тепловую карту по ней.
+            </p>
+          </div>
+          {activityFilter !== null && (
+            <button
+              type="button"
+              className={styles.actionBtn}
+              onClick={() => setActivityFilter(null)}>
+              Сбросить фильтр
+            </button>
+          )}
+        </div>
+
+        {overallAnalytics.activities.length === 0 ? (
+          <p className={styles.muted}>
+            За выбранный период пока нет данных по видам деятельности.
+          </p>
+        ) : (
+          <div className={styles.activityLayout}>
+            <div className={styles.chartWrap}>
+              <ResponsiveContainer
+                width="100%"
+                height={Math.max(180, Math.min(360, overallAnalytics.activities.length * 42 + 36))}>
+                <BarChart
+                  data={overallAnalytics.activities.slice(0, 10)}
+                  layout="vertical"
+                  margin={{top: 4, right: 20, left: 8, bottom: 4}}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--agg-border)" horizontal={false} />
+                  <XAxis
+                    type="number"
+                    stroke="var(--agg-muted)"
+                    fontSize={12}
+                    tickLine={false}
+                    unit=" ч"
+                  />
+                  <YAxis
+                    type="category"
+                    dataKey="label"
+                    width={140}
+                    stroke="var(--agg-muted)"
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <Tooltip content={<ActivityTooltip />} cursor={{fill: 'var(--agg-soft)'}} />
+                  <Bar
+                    dataKey="totalHours"
+                    name="Часы фокуса"
+                    radius={[0, 6, 6, 0]}
+                    maxBarSize={26}
+                    onClick={entry => {
+                      const key = (entry as unknown as ActivityStat | undefined)?.key;
+                      if (typeof key === 'string') {
+                        setActivityFilter(prev => (prev === key ? null : key));
+                      }
+                    }}
+                    style={{cursor: 'pointer'}}>
+                    {overallAnalytics.activities.slice(0, 10).map(item => (
+                      <Cell
+                        key={item.key}
+                        fill={
+                          activityFilter === item.key
+                            ? 'var(--callout-done)'
+                            : activityFilter !== null
+                              ? 'color-mix(in srgb, var(--agg-accent) 35%, var(--agg-soft))'
+                              : 'var(--agg-accent)'
+                        }
+                      />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <ul className={styles.activityList} aria-label="Список видов деятельности">
+              {overallAnalytics.activities.map(item => {
+                const isSelected = activityFilter === item.key;
+                return (
+                  <li key={item.key}>
+                    <button
+                      type="button"
+                      className={styles.activityRowBtn}
+                      aria-pressed={isSelected}
+                      onClick={() => setActivityFilter(prev => (prev === item.key ? null : item.key))}>
+                      <div className={styles.activityRowTop}>
+                        <span className={styles.activityName}>{item.label}</span>
+                        <span className={styles.activityMeta}>
+                          <strong>{formatMinutesRu(item.totalMinutes)}</strong> · {item.sharePercent}%
+                        </span>
+                      </div>
+                      <div className={styles.activityBarTrack} aria-hidden="true">
+                        <div
+                          className={styles.activityBarFill}
+                          style={{width: `${Math.max(2, item.sharePercent)}%`}}
+                        />
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* Daily hours bar chart */}
@@ -489,6 +683,7 @@ function PomodoroStatsContent() {
               <thead>
                 <tr>
                   <th>Дата</th>
+                  <th>Деятельность</th>
                   <th>Интервал</th>
                   <th>Длительность</th>
                   {!demoMode && <th aria-label="Действия" />}
@@ -499,11 +694,64 @@ function PomodoroStatsContent() {
                   const startDateKey = toLocalDateKey(new Date(seg.startedAt));
                   const endDateKey = toLocalDateKey(new Date(seg.endedAt));
                   const minutes = (seg.endedAt - seg.startedAt) / 60_000;
+                  const isEditing = !demoMode && editingId === seg.id;
                   return (
                     <tr key={seg.id}>
                       <td>
                         {formatFullDate(startDateKey)}
                         {startDateKey !== endDateKey ? ` → ${formatFullDate(endDateKey)}` : ''}
+                      </td>
+                      <td>
+                        {isEditing ? (
+                          <form
+                            className={styles.inlineEditForm}
+                            onSubmit={event => {
+                              event.preventDefault();
+                              updateSegmentActivity(seg.id, editingDraft);
+                              setEditingId(null);
+                            }}>
+                            <input
+                              type="text"
+                              maxLength={80}
+                              value={editingDraft}
+                              onChange={event => setEditingDraft(event.target.value)}
+                              placeholder="Название задачи"
+                              className={styles.inlineEditInput}
+                              autoFocus
+                            />
+                            <button type="submit" className={styles.inlineSaveBtn}>
+                              Ок
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.inlineCancelBtn}
+                              onClick={() => setEditingId(null)}>
+                              ✕
+                            </button>
+                          </form>
+                        ) : (
+                          <span className={styles.activityCell}>
+                            <span
+                              className={
+                                seg.activity ? styles.activityBadge : styles.activityUntagged
+                              }>
+                              {seg.activity || UNTAGGED_ACTIVITY_LABEL}
+                            </span>
+                            {!demoMode && (
+                              <button
+                                type="button"
+                                className={styles.editBtn}
+                                onClick={() => {
+                                  setEditingId(seg.id);
+                                  setEditingDraft(seg.activity ?? '');
+                                }}
+                                aria-label="Изменить название деятельности"
+                                title="Изменить название">
+                                ✎
+                              </button>
+                            )}
+                          </span>
+                        )}
                       </td>
                       <td className={styles.mono}>
                         {formatTimeStamp(seg.startedAt)}–{formatTimeStamp(seg.endedAt)}

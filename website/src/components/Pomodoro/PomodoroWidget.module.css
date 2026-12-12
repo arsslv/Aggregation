@@ -42,6 +42,10 @@
 .pillLabel {
   color: var(--agg-muted);
   font-size: .82rem;
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .quickAction {
@@ -216,6 +220,90 @@
 .panel[data-phase='shortBreak'] .progressFill,
 .panel[data-phase='longBreak'] .progressFill {
   background: var(--callout-done);
+}
+
+.activityBox {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: .75rem;
+}
+
+.activityLabel {
+  color: var(--agg-muted);
+  font-size: .74rem;
+  font-weight: 600;
+}
+
+.activityInputRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.activityInput {
+  width: 100%;
+  padding: .42rem 1.85rem .42rem .6rem;
+  border: 1px solid var(--agg-border);
+  border-radius: .55rem;
+  background: var(--agg-bg);
+  color: var(--agg-ink);
+  font: inherit;
+  font-size: .84rem;
+}
+
+.activityInput:focus {
+  border-color: var(--agg-accent);
+  outline: none;
+}
+
+.clearActivityBtn {
+  position: absolute;
+  right: .3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--agg-muted);
+  font: inherit;
+  font-size: .74rem;
+  cursor: pointer;
+}
+
+.clearActivityBtn:hover {
+  background: var(--agg-soft);
+  color: var(--agg-ink);
+}
+
+.activityChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+
+.activityChip {
+  max-width: 100%;
+  padding: .16rem .48rem;
+  border: 1px solid var(--agg-border);
+  border-radius: 999px;
+  background: var(--agg-soft);
+  color: var(--agg-muted);
+  font: inherit;
+  font-size: .74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.activityChip:hover,
+.activityChip[aria-pressed='true'] {
+  border-color: var(--agg-accent);
+  background: var(--agg-active);
+  color: var(--agg-accent);
 }
 
 .controls {

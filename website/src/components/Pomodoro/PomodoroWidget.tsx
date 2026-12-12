@@ -13,10 +13,12 @@ export function PomodoroWidget() {
     hydrated,
     timer,
     settings,
+    recentActivities,
     remainingMs,
     todayFocusMinutes,
     widgetOpen,
     setWidgetOpen,
+    setActivity,
     start,
     pause,
     reset,
@@ -69,6 +71,13 @@ export function PomodoroWidget() {
   }
 
   if (!widgetOpen) {
+    const trimmedActivity = timer.activity.trim();
+    const collapsedLabel = isRunning
+      ? isFocus && trimmedActivity
+        ? trimmedActivity
+        : PHASE_LABELS[timer.phase]
+      : trimmedActivity || 'Pomodoro';
+
     return (
       <div className={styles.dock} data-running={isRunning} data-phase={timer.phase}>
         <button
@@ -79,8 +88,8 @@ export function PomodoroWidget() {
           aria-label="Открыть таймер Pomodoro">
           <span className={styles.dot} aria-hidden="true" />
           <span className={styles.pillTime}>{countdown}</span>
-          <span className={styles.pillLabel}>
-            {isRunning ? PHASE_LABELS[timer.phase] : 'Pomodoro'}
+          <span className={styles.pillLabel} title={collapsedLabel}>
+            {collapsedLabel}
           </span>
         </button>
         {isRunning ? (
@@ -164,6 +173,53 @@ export function PomodoroWidget() {
         <div className={styles.progressTrack} aria-hidden="true">
           <div className={styles.progressFill} style={{width: `${progress}%`}} />
         </div>
+      </div>
+
+      <div className={styles.activityBox}>
+        <label className={styles.activityLabel} htmlFor="pomodoro-activity-input">
+          Задача / деятельность
+        </label>
+        <div className={styles.activityInputRow}>
+          <input
+            id="pomodoro-activity-input"
+            type="text"
+            maxLength={80}
+            list="pomodoro-activity-suggestions"
+            value={timer.activity}
+            onChange={e => setActivity(e.target.value)}
+            placeholder="Например: Программирование, Кандзи…"
+            className={styles.activityInput}
+          />
+          {timer.activity && (
+            <button
+              type="button"
+              className={styles.clearActivityBtn}
+              onClick={() => setActivity('')}
+              aria-label="Очистить задачу"
+              title="Очистить">
+              ✕
+            </button>
+          )}
+        </div>
+        <datalist id="pomodoro-activity-suggestions">
+          {recentActivities.map(name => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
+        {recentActivities.length > 0 && (
+          <div className={styles.activityChips} aria-label="Недавние задачи">
+            {recentActivities.slice(0, 5).map(name => (
+              <button
+                key={name}
+                type="button"
+                className={styles.activityChip}
+                aria-pressed={timer.activity.trim().toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru')}
+                onClick={() => setActivity(name)}>
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className={styles.controls}>

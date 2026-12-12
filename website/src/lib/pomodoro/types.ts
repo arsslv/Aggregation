@@ -7,6 +7,8 @@ export interface FocusSegment {
   startedAt: number;
   /** Unix timestamp (ms) when actual focus ended (pause, finish, reset, or switch) */
   endedAt: number;
+  /** Optional activity / task name for this focus segment */
+  activity?: string;
 }
 
 export interface PomodoroSettings {
@@ -27,6 +29,8 @@ export interface PomodoroTimerState {
   /** Active focus segment metadata when status === 'running' && phase === 'focus' */
   activeSegmentId: string | null;
   activeSegmentStartedAt: number | null;
+  /** Current activity / task label attached to running/upcoming focus segments */
+  activity: string;
   /** Completed focus intervals in current cycle */
   completedFocusCycles: number;
 }
@@ -67,6 +71,17 @@ export interface HeatmapRow {
   hours: number[];
 }
 
+export interface ActivityStat {
+  /** Normalized key ('' for untagged segments) */
+  key: string;
+  /** Display label (e.g. 'Кандзи' or 'Без названия') */
+  label: string;
+  totalMinutes: number;
+  totalHours: number;
+  sharePercent: number;
+  segmentsCount: number;
+}
+
 export interface PomodoroSummary {
   totalMinutes: number;
   periodDays: number;
@@ -82,12 +97,18 @@ export interface PomodoroSummary {
     minutes: number;
     sharePercent: number;
   } | null;
+  topActivity: {
+    label: string;
+    totalMinutes: number;
+    sharePercent: number;
+  } | null;
 }
 
 export interface PomodoroAnalytics {
   daily: DailyStat[];
   hourlyAverage: HourlyAverageStat[];
   heatmap: HeatmapRow[];
+  activities: ActivityStat[];
   summary: PomodoroSummary;
   maxCellMinutes: number;
 }

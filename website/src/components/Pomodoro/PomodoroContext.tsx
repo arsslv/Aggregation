@@ -22,11 +22,18 @@ import {
   loadTimerState,
   loadWidgetOpen,
   mergeImportedSegments,
+  normalizeActivityName,
   saveSettings,
   saveTimerState,
   saveWidgetOpen,
+  updateFocusSegmentActivity,
 } from '@site/src/lib/pomodoro/storage';
-import {formatCountdown, toLocalDateKey, splitSegmentByHour} from '@site/src/lib/pomodoro/analytics';
+import {
+  formatCountdown,
+  getDistinctActivities,
+  splitSegmentByHour,
+  toLocalDateKey,
+} from '@site/src/lib/pomodoro/analytics';
 import type {
   FocusSegment,
   PomodoroPhase,
@@ -45,15 +52,18 @@ interface PomodoroContextValue {
   timer: PomodoroTimerState;
   settings: PomodoroSettings;
   history: FocusSegment[];
+  recentActivities: string[];
   remainingMs: number;
   todayFocusMinutes: number;
   widgetOpen: boolean;
   setWidgetOpen: (open: boolean) => void;
+  setActivity: (activity: string) => void;
   start: () => void;
   pause: () => void;
   reset: () => void;
   switchPhase: (phase: PomodoroPhase) => void;
   updateSettings: (next: PomodoroSettings) => void;
+  updateSegmentActivity: (id: string, activity: string) => void;
   removeSegment: (id: string) => void;
   clearHistory: () => void;
   importHistoryJson: (rawJson: string) => number;
@@ -140,10 +150,12 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
       }
       const boundedEnd =
         state.endsAt !== null ? Math.min(endedAt, state.endsAt) : endedAt;
+      const cleanActivity = normalizeActivityName(state.activity);
       const {added, history: updated} = appendFocusSegment({
         id: state.activeSegmentId,
         startedAt: state.activeSegmentStartedAt,
         endedAt: boundedEnd,
+        ...(cleanActivity ? {activity: cleanActivity} : {}),
       });
       setHistory(updated);
       return added;
@@ -169,6 +181,7 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
         endsAt: null,
         activeSegmentId: null,
         activeSegmentStartedAt: null,
+        activity: state.activity,
         completedFocusCycles,
       };
       saveTimerState(nextState);
@@ -275,6 +288,16 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
   const setWidgetOpen = useCallback((open: boolean) => {
     setWidgetOpenState(open);
     saveWidgetOpen(open);
+  }, []);
+
+  const setActivity = useCallback((rawActivity: string) => {
+    const clean = rawActivity.slice(0, 80);
+    setTimer(prev => {
+      if (prev.activity === clean) return prev;
+      const next: PomodoroTimerState = {...prev, activity: clean};
+      saveTimerState(next);
+      return next;
+    });
   }, []);
 
   const start = useCallback(() => {
@@ -385,6 +408,10 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
     }
   }, []);
 
+  const updateSegmentActivity = useCallback((id: string, activity: string) => {
+    setHistory(updateFocusSegmentActivity(id, activity));
+  }, []);
+
   const removeSegment = useCallback((id: string) => {
     setHistory(deleteFocusSegment(id));
   }, []);
@@ -432,21 +459,26 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
     return Math.round(totalMs / 60_000);
   }, [hydrated, history, timer, nowMs]);
 
+  const recentActivities = useMemo(() => getDistinctActivities(history), [history]);
+
   const value = useMemo<PomodoroContextValue>(
     () => ({
       hydrated,
       timer,
       settings,
       history,
+      recentActivities,
       remainingMs,
       todayFocusMinutes,
       widgetOpen,
       setWidgetOpen,
+      setActivity,
       start,
       pause,
       reset,
       switchPhase,
       updateSettings,
+      updateSegmentActivity,
       removeSegment,
       clearHistory,
       importHistoryJson,
@@ -456,15 +488,18 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
       timer,
       settings,
       history,
+      recentActivities,
       remainingMs,
       todayFocusMinutes,
       widgetOpen,
       setWidgetOpen,
+      setActivity,
       start,
       pause,
       reset,
       switchPhase,
       updateSettings,
+      updateSegmentActivity,
       removeSegment,
       clearHistory,
       importHistoryJson,

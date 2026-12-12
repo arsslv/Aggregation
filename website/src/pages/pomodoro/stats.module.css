@@ -127,9 +127,23 @@
   font-weight: 600;
 }
 
+.filterBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  margin-bottom: 1.25rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--agg-accent);
+  border-radius: .75rem;
+  background: var(--agg-active);
+  font-size: .9rem;
+}
+
 .kpiGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
   gap: .85rem;
   margin-bottom: 1.25rem;
 }
@@ -141,6 +155,7 @@
   border: 1px solid var(--agg-border);
   border-radius: .85rem;
   background: var(--agg-panel);
+  min-width: 0;
 }
 
 .kpiLabel {
@@ -151,9 +166,12 @@
 
 .kpiValue {
   color: var(--agg-ink);
-  font-size: clamp(1.25rem, 1.1rem + .6vw, 1.65rem);
+  font-size: clamp(1.2rem, 1.05rem + .55vw, 1.55rem);
   line-height: 1.15;
   letter-spacing: -.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .kpiHint {
@@ -331,6 +349,163 @@
   background: var(--agg-accent);
 }
 
+/* Activity breakdown */
+.activityLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.activityList {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activityRowBtn {
+  display: grid;
+  gap: .35rem;
+  width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--agg-border);
+  border-radius: .65rem;
+  background: var(--agg-bg);
+  color: var(--agg-ink);
+  font: inherit;
+  font-size: .85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.activityRowBtn:hover,
+.activityRowBtn[aria-pressed='true'] {
+  border-color: var(--agg-accent);
+  background: var(--agg-active);
+}
+
+.activityRowTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.activityName {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activityMeta {
+  color: var(--agg-muted);
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.activityMeta strong {
+  color: var(--agg-ink);
+}
+
+.activityBarTrack {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--agg-soft);
+  overflow: hidden;
+}
+
+.activityBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--agg-accent);
+}
+
+.activityRowBtn[aria-pressed='true'] .activityBarFill {
+  background: var(--callout-done);
+}
+
+.activityCell {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.activityBadge {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  background: var(--agg-active);
+  color: var(--agg-accent);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.activityUntagged {
+  color: var(--agg-muted);
+  font-style: italic;
+  font-size: .84rem;
+}
+
+.editBtn {
+  padding: .1rem .32rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--agg-muted);
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.editBtn:hover {
+  border-color: var(--agg-border);
+  background: var(--agg-soft);
+  color: var(--agg-accent);
+}
+
+.inlineEditForm {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.inlineEditInput {
+  width: min(14rem, 45vw);
+  padding: .24rem .45rem;
+  border: 1px solid var(--agg-accent);
+  border-radius: .4rem;
+  background: var(--agg-bg);
+  color: var(--agg-ink);
+  font: inherit;
+  font-size: .84rem;
+}
+
+.inlineSaveBtn,
+.inlineCancelBtn {
+  padding: .22rem .48rem;
+  border: 1px solid var(--agg-border);
+  border-radius: .4rem;
+  background: var(--agg-soft);
+  color: var(--agg-ink);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inlineSaveBtn {
+  border-color: var(--agg-accent);
+  background: var(--agg-accent);
+  color: #fff;
+}
+
+:global([data-theme='dark']) .inlineSaveBtn {
+  color: #101116;
+}
+
 /* History table */
 .hiddenInput {
   display: none;
@@ -387,8 +562,8 @@
 }
 
 @media (max-width: 960px) {
-  .kpiGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .activityLayout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -1,4 +1,5 @@
 import type {
+  ActivityStat,
   DailyStat,
   FocusSegment,
   HeatmapRow,
@@ -7,6 +8,28 @@ import type {
   PomodoroAnalytics,
   StatsPeriod,
 } from './types';
+
+export const UNTAGGED_ACTIVITY_LABEL = 'Без названия';
+
+export function normalizeActivityKey(activity?: string): string {
+  return (activity ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('ru');
+}
+
+export function getDistinctActivities(segments: FocusSegment[]): string[] {
+  const map = new Map<string, {label: string; lastUsed: number}>();
+  for (const seg of segments) {
+    const clean = (seg.activity ?? '').replace(/\s+/g, ' ').trim();
+    if (!clean) continue;
+    const key = clean.toLocaleLowerCase('ru');
+    const prev = map.get(key);
+    if (!prev || seg.endedAt > prev.lastUsed) {
+      map.set(key, {label: clean, lastUsed: seg.endedAt});
+    }
+  }
+  return [...map.values()]
+    .sort((a, b) => b.lastUsed - a.lastUsed)
+    .map(item => item.label);
+}
 
 const SHORT_MONTHS_RU = [
   'янв',
@@ -165,8 +188,14 @@ export function buildPomodoroAnalytics(
   segments: FocusSegment[],
   period: StatsPeriod,
   now: Date = new Date(),
+  activityFilter: string | null = null,
 ): PomodoroAnalytics {
-  const allSlices = segments.flatMap(splitSegmentByHour);
+  const filteredSegments =
+    activityFilter === null
+      ? segments
+      : segments.filter(seg => normalizeActivityKey(seg.activity) === activityFilter);
+
+  const allSlices = filteredSegments.flatMap(splitSegmentByHour);
   const dateKeys = getPeriodDates(period, allSlices, now);
   const dateSet = new Set(dateKeys);
 
@@ -184,12 +213,43 @@ export function buildPomodoroAnalytics(
     }
   }
 
-  // Count segments overlapping the selected date range
+  // Count segments and aggregate per-activity duration strictly clipped to the selected period
   const periodStartMs = parseLocalDateKey(dateKeys[0]).getTime();
   const periodEndMs = addLocalDays(parseLocalDateKey(dateKeys[dateKeys.length - 1]), 1).getTime();
-  const segmentsCount = segments.filter(
-    seg => seg.endedAt > periodStartMs && seg.startedAt < periodEndMs,
-  ).length;
+  let segmentsCount = 0;
+
+  const activityBuckets = new Map<
+    string,
+    {label: string; lastUsed: number; durationMs: number; segmentsCount: number}
+  >();
+
+  for (const seg of filteredSegments) {
+    const overlapStart = Math.max(seg.startedAt, periodStartMs);
+    const overlapEnd = Math.min(seg.endedAt, periodEndMs);
+    if (overlapEnd <= overlapStart) continue;
+
+    segmentsCount += 1;
+    const clean = (seg.activity ?? '').replace(/\s+/g, ' ').trim();
+    const key = clean.toLocaleLowerCase('ru');
+    const existing = activityBuckets.get(key);
+    const durationMs = overlapEnd - overlapStart;
+
+    if (!existing) {
+      activityBuckets.set(key, {
+        label: clean || UNTAGGED_ACTIVITY_LABEL,
+        lastUsed: seg.endedAt,
+        durationMs,
+        segmentsCount: 1,
+      });
+    } else {
+      existing.durationMs += durationMs;
+      existing.segmentsCount += 1;
+      if (clean && seg.endedAt > existing.lastUsed) {
+        existing.label = clean;
+        existing.lastUsed = seg.endedAt;
+      }
+    }
+  }
 
   let totalMinutes = 0;
   let activeDays = 0;
@@ -264,10 +324,34 @@ export function buildPomodoroAnalytics(
     }
   }
 
+  const activities: ActivityStat[] = [...activityBuckets.entries()]
+    .map(([key, bucket]) => {
+      const mins = bucket.durationMs / 60_000;
+      return {
+        key,
+        label: bucket.label,
+        totalMinutes: Number(mins.toFixed(1)),
+        totalHours: Number((mins / 60).toFixed(2)),
+        sharePercent: totalMinutes > 0 ? Math.round((mins / totalMinutes) * 100) : 0,
+        segmentsCount: bucket.segmentsCount,
+      };
+    })
+    .sort((a, b) => b.totalMinutes - a.totalMinutes);
+
+  const topActivityCandidate = activities[0] ?? null;
+  const topActivity = topActivityCandidate
+    ? {
+        label: topActivityCandidate.label,
+        totalMinutes: topActivityCandidate.totalMinutes,
+        sharePercent: topActivityCandidate.sharePercent,
+      }
+    : null;
+
   return {
     daily,
     hourlyAverage,
     heatmap,
+    activities,
     maxCellMinutes: Number(maxCellMinutes.toFixed(1)),
     summary: {
       totalMinutes: Number(totalMinutes.toFixed(1)),
@@ -280,6 +364,7 @@ export function buildPomodoroAnalytics(
       peakHour,
       peakHourAvgMinutes,
       bestDayPart,
+      topActivity,
     },
   };
 }
@@ -293,20 +378,57 @@ export function generateDemoSegments(now: Date = new Date()): FocusSegment[] {
   let counter = 1;
 
   // Patterns across the last 14 days, including a midnight-crossing session to demonstrate splitting
-  const dayTemplates: Array<Array<[number, number, number]>> = [
-    [[9, 45, 25], [10, 20, 25], [11, 0, 25], [14, 15, 25], [15, 0, 25], [20, 30, 25]],
-    [[10, 0, 25], [10, 35, 25], [11, 15, 25], [16, 20, 25], [17, 0, 25]],
-    [[9, 20, 25], [10, 0, 25], [10, 40, 25], [14, 40, 25], [15, 20, 25], [23, 50, 25]],
-    [[10, 15, 25], [11, 0, 25], [15, 10, 25], [15, 50, 25]],
-    [[9, 30, 25], [10, 10, 25], [10, 50, 25], [11, 30, 25], [14, 0, 25], [14, 45, 25], [16, 0, 25]],
-    [[11, 10, 25], [11, 45, 25], [19, 30, 25]],
+  const dayTemplates: Array<Array<[number, number, number, string?]>> = [
+    [
+      [9, 45, 25, 'Учёба и курсы'],
+      [10, 20, 25, 'Учёба и курсы'],
+      [11, 0, 25, 'Программирование'],
+      [14, 15, 25, 'Программирование'],
+      [15, 0, 25, 'Чтение книг'],
+      [20, 30, 25, 'Японский (кандзи)'],
+    ],
+    [
+      [10, 0, 25, 'Программирование'],
+      [10, 35, 25, 'Программирование'],
+      [11, 15, 25, 'Учёба и курсы'],
+      [16, 20, 25, 'Чтение книг'],
+      [17, 0, 25, 'Японский (кандзи)'],
+    ],
+    [
+      [9, 20, 25, 'Программирование'],
+      [10, 0, 25, 'Программирование'],
+      [10, 40, 25, 'Учёба и курсы'],
+      [14, 40, 25, 'Конспекты'],
+      [15, 20, 25, 'Конспекты'],
+      [23, 50, 25, 'Чтение книг'],
+    ],
+    [
+      [10, 15, 25, 'Учёба и курсы'],
+      [11, 0, 25, 'Программирование'],
+      [15, 10, 25, 'Японский (кандзи)'],
+      [15, 50, 25],
+    ],
+    [
+      [9, 30, 25, 'Программирование'],
+      [10, 10, 25, 'Программирование'],
+      [10, 50, 25, 'Программирование'],
+      [11, 30, 25, 'Учёба и курсы'],
+      [14, 0, 25, 'Конспекты'],
+      [14, 45, 25, 'Чтение книг'],
+      [16, 0, 25, 'Японский (кандзи)'],
+    ],
+    [
+      [11, 10, 25, 'Чтение книг'],
+      [11, 45, 25, 'Чтение книг'],
+      [19, 30, 25, 'Японский (кандзи)'],
+    ],
     [], // Rest day
   ];
 
   for (let daysAgo = 13; daysAgo >= 0; daysAgo -= 1) {
     const base = addLocalDays(today, -daysAgo);
     const template = dayTemplates[daysAgo % dayTemplates.length];
-    for (const [hour, minute, durationMin] of template) {
+    for (const [hour, minute, durationMin, activity] of template) {
       const startedAt = new Date(
         base.getFullYear(),
         base.getMonth(),
@@ -318,11 +440,11 @@ export function generateDemoSegments(now: Date = new Date()): FocusSegment[] {
       ).getTime();
       const endedAt = startedAt + durationMin * 60_000;
       if (endedAt <= now.getTime()) {
-        result.push({
-          id: `demo-${counter}`,
-          startedAt,
-          endedAt,
-        });
+        result.push(
+          activity
+            ? {id: `demo-${counter}`, startedAt, endedAt, activity}
+            : {id: `demo-${counter}`, startedAt, endedAt},
+        );
         counter += 1;
       }
     }
