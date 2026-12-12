@@ -12,7 +12,10 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "kanji:sync": "node --experimental-strip-types scripts/sync-kanji.mjs",
+    "prestart": "npm run kanji:sync",
+    "prebuild": "npm run kanji:sync"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

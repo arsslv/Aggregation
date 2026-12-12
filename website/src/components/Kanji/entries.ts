@@ -788,6 +788,104 @@ export const entries = {
     ],
   },  
 
+  了: {
+    character: '了',
+    meanings: ['завершить', 'закончить'],
+    on: ['リョウ'],
+    kun: [],
+    components: [
+      {symbol: '亅', label: 'колючка'},
+      {symbol: '亅', label: 'колючка'},
+    ],
+  },  
+
+  石: {
+    character: '石',
+    meanings: ['камень'],
+    on: ['セキ', 'シャク', 'コク'],
+    kun: ['いし'],
+    components: [],
+  },  
+
+  丁: {
+    character: '丁',
+    meanings: ['улица'],
+    on: ['チョウ', 'テイ'],
+    kun: ['ひのと'],
+    components: [],
+  },  
+
+  夕: {
+    character: '夕',
+    meanings: ['вечер', 'сумерки'],
+    on: ['セキ'],
+    kun: ['ゆう'],
+    components: [],
+  },  
+
+  目: {
+    character: '目',
+    meanings: ['глаз', 'взгляд'],
+    on: ['モク'],
+    kun: ['め'],
+    components: [],
+  },  
+
+  木: {
+    character: '木',
+    meanings: ['дерево'],
+    on: ['モク', 'ボク'],
+    kun: ['き', 'こ'],
+    components: [],
+  },  
+
+  円: {
+    character: '円',
+    meanings: ['круг', 'иена'],
+    on: ['エン'],
+    kun: ['まる'],
+    components: [
+      {symbol: '冂', label: 'голова'},
+      {symbol: '亠', label: 'крышка'},
+    ],
+    readingMeanings: {
+      'エン': 'иена',
+      'まる': 'круг',
+    },
+    note: 'В значении «круглый» в повседневном письме всё же чаще используют иероглиф 丸.',
+  },  
+
+  四: {
+    character: '四',
+    meanings: ['четыре'],
+    on: ['シ'],
+    kun: ['よん', 'よ'],
+    components: [
+      {symbol: '口', label: 'рот'},
+      {symbol: '儿', label: 'ноги'},
+    ],
+  },  
+
+  六: {
+    character: '六',
+    meanings: ['шесть'],
+    on: ['ロク'],
+    kun: ['むっつ', 'むい'],
+    components: [
+      {symbol: '亠', label: 'крышка'},
+      {symbol: 'ハ', label: 'плавники'},
+    ],
+  },  
+
+  犬: {
+    character: '犬',
+    meanings: ['собака'],
+    on: ['ケン'],
+    kun: ['いぬ'],
+    components: [],
+  },  
+
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;
