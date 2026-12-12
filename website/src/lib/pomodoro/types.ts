@@ -9,6 +9,10 @@ export interface FocusSegment {
   endedAt: number;
   /** Optional activity / task name for this focus segment */
   activity?: string;
+  /** Last modification timestamp (ms) used for conflict resolution during cloud sync */
+  updatedAt?: number;
+  /** Soft-delete tombstone timestamp (ms) used to propagate deletions across devices */
+  deletedAt?: number;
 }
 
 export interface PomodoroSettings {
@@ -17,6 +21,22 @@ export interface PomodoroSettings {
   longBreakMinutes: number;
   cyclesBeforeLongBreak: number;
   soundEnabled: boolean;
+  /** Last modification timestamp (ms) used for cloud sync */
+  updatedAt?: number;
+}
+
+export interface PomodoroSyncConfig {
+  endpoint: string;
+  token: string;
+}
+
+export type SyncStatus = 'disabled' | 'idle' | 'syncing' | 'synced' | 'error';
+
+export interface PomodoroSyncState {
+  enabled: boolean;
+  status: SyncStatus;
+  lastSyncedAt: number | null;
+  error: string | null;
 }
 
 export interface PomodoroTimerState {

@@ -80,7 +80,7 @@ const config: Config = {
       items: [
         {
           to: '/pomodoro/stats/',
-          label: 'Pomodoro',
+          label: 'Статистика',
           position: 'right',
         },
         {

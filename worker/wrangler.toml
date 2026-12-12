@@ -1,0 +1,18 @@
+name = "aggregation-pomodoro-sync"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+routes = [
+  { pattern = "pomodoro.avkl.spb.ru", custom_domain = true }
+]
+
+[vars]
+# Comma-separated list of allowed browser origins.
+# Keep localhost entries for local dev alongside GitHub Pages.
+ALLOWED_ORIGINS = "https://arsslv.github.io,http://localhost:3000,http://127.0.0.1:3000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pomodoro-db"
+# Replace with the database_id printed by: npx wrangler d1 create pomodoro-db
+database_id = "930259a5-64af-42f8-9aa4-2532a1f1c352"

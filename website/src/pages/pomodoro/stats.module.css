@@ -561,6 +561,123 @@
   color: var(--callout-error);
 }
 
+/* Cloud sync card */
+.syncHeading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+
+.syncBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: .16rem .55rem;
+  border: 1px solid var(--agg-border);
+  border-radius: 999px;
+  background: var(--agg-soft);
+  color: var(--agg-muted);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.syncBadge[data-status='synced'] {
+  border-color: color-mix(in srgb, var(--callout-done) 55%, var(--agg-border));
+  background: color-mix(in srgb, var(--callout-done) 14%, var(--agg-panel));
+  color: var(--callout-done);
+}
+
+.syncBadge[data-status='syncing'] {
+  border-color: var(--agg-accent);
+  background: var(--agg-active);
+  color: var(--agg-accent);
+}
+
+.syncBadge[data-status='error'] {
+  border-color: color-mix(in srgb, var(--callout-error) 55%, var(--agg-border));
+  background: color-mix(in srgb, var(--callout-error) 12%, var(--agg-panel));
+  color: var(--callout-error);
+}
+
+.syncForm {
+  display: grid;
+  gap: .85rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--agg-border);
+}
+
+.syncFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: .8rem;
+}
+
+.syncField {
+  display: grid;
+  gap: .3rem;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--agg-ink);
+}
+
+.syncInput {
+  width: 100%;
+  padding: .48rem .65rem;
+  border: 1px solid var(--agg-border);
+  border-radius: .55rem;
+  background: var(--agg-bg);
+  color: var(--agg-ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.syncInput:focus {
+  outline: 2px solid var(--agg-accent);
+  outline-offset: 1px;
+  border-color: var(--agg-accent);
+}
+
+.syncError {
+  margin: 0;
+  color: var(--callout-error);
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.syncFormActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+
+.primaryBtn {
+  padding: .46rem .88rem;
+  border: 1px solid var(--agg-accent);
+  border-radius: .6rem;
+  background: var(--agg-accent);
+  color: #fff;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:global([data-theme='dark']) .primaryBtn {
+  color: #101116;
+}
+
+.primaryBtn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.syncHint {
+  color: var(--agg-muted);
+  font-size: .8rem;
+}
+
 @media (max-width: 960px) {
   .activityLayout {
     grid-template-columns: minmax(0, 1fr);

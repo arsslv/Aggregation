@@ -18,16 +18,22 @@ import {
   generateSegmentId,
   getPhaseDurationMs,
   loadHistory,
+  loadHistoryRaw,
   loadSettings,
+  loadSyncConfig,
   loadTimerState,
   loadWidgetOpen,
   mergeImportedSegments,
+  mergeRemoteSegments,
   normalizeActivityName,
+  normalizeSyncEndpoint,
   saveSettings,
+  saveSyncConfig,
   saveTimerState,
   saveWidgetOpen,
   updateFocusSegmentActivity,
 } from '@site/src/lib/pomodoro/storage';
+import {syncWithCloud} from '@site/src/lib/pomodoro/sync';
 import {
   formatCountdown,
   getDistinctActivities,
@@ -38,6 +44,8 @@ import type {
   FocusSegment,
   PomodoroPhase,
   PomodoroSettings,
+  PomodoroSyncConfig,
+  PomodoroSyncState,
   PomodoroTimerState,
 } from '@site/src/lib/pomodoro/types';
 
@@ -56,6 +64,8 @@ interface PomodoroContextValue {
   remainingMs: number;
   todayFocusMinutes: number;
   widgetOpen: boolean;
+  syncConfig: PomodoroSyncConfig | null;
+  syncState: PomodoroSyncState;
   setWidgetOpen: (open: boolean) => void;
   setActivity: (activity: string) => void;
   start: () => void;
@@ -67,6 +77,9 @@ interface PomodoroContextValue {
   removeSegment: (id: string) => void;
   clearHistory: () => void;
   importHistoryJson: (rawJson: string) => number;
+  connectCloudSync: (config: PomodoroSyncConfig) => Promise<void>;
+  disconnectCloudSync: () => void;
+  syncNow: () => Promise<boolean>;
 }
 
 const PomodoroContext = createContext<PomodoroContextValue | null>(null);
@@ -132,11 +145,108 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
   const [history, setHistory] = useState<FocusSegment[]>([]);
   const [widgetOpen, setWidgetOpenState] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [syncConfig, setSyncConfig] = useState<PomodoroSyncConfig | null>(null);
+  const [syncState, setSyncState] = useState<PomodoroSyncState>({
+    enabled: false,
+    status: 'disabled',
+    lastSyncedAt: null,
+    error: null,
+  });
 
   const timerRef = useRef(timer);
   const settingsRef = useRef(settings);
+  const syncConfigRef = useRef(syncConfig);
+  const syncInFlightRef = useRef(false);
+  const syncPendingRef = useRef(false);
+
   timerRef.current = timer;
   settingsRef.current = settings;
+  syncConfigRef.current = syncConfig;
+
+  const applyRemoteSettings = useCallback((remote: PomodoroSettings | null) => {
+    if (!remote) return;
+    const local = loadSettings();
+    const localUpdated = local.updatedAt ?? 0;
+    const remoteUpdated = remote.updatedAt ?? 0;
+    if (remoteUpdated > localUpdated) {
+      saveSettings(remote);
+      setSettings(remote);
+      const current = timerRef.current;
+      if (current.status === 'idle') {
+        const updatedTimer: PomodoroTimerState = {
+          ...current,
+          remainingMs: getPhaseDurationMs(current.phase, remote),
+        };
+        setTimer(updatedTimer);
+        saveTimerState(updatedTimer);
+      }
+    }
+  }, []);
+
+  const performSync = useCallback(
+    async (
+      overrideConfig?: PomodoroSyncConfig | null,
+      options?: {segments?: FocusSegment[]; settings?: PomodoroSettings | null},
+    ): Promise<boolean> => {
+      const cfg = overrideConfig ?? syncConfigRef.current;
+      if (!cfg) return false;
+
+      // Coalesce concurrent requests into a single follow-up full sync
+      if (syncInFlightRef.current) {
+        syncPendingRef.current = true;
+        return false;
+      }
+
+      syncInFlightRef.current = true;
+      setSyncState(prev => ({
+        ...prev,
+        enabled: true,
+        status: 'syncing',
+        error: null,
+      }));
+
+      try {
+        const segmentsToSend = options?.segments ?? loadHistoryRaw();
+        const localSettings = options?.settings !== undefined ? options.settings : loadSettings();
+        const settingsPayload =
+          localSettings && localSettings.updatedAt ? localSettings : null;
+
+        const remote = await syncWithCloud(cfg, {
+          segments: segmentsToSend,
+          settings: settingsPayload,
+        });
+
+        const {history: mergedActive} = mergeRemoteSegments(remote.segments);
+        setHistory(mergedActive);
+        applyRemoteSettings(remote.settings);
+
+        setSyncState({
+          enabled: true,
+          status: 'synced',
+          lastSyncedAt: Date.now(),
+          error: null,
+        });
+        return true;
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : 'Не удалось синхронизироваться с облаком.';
+        setSyncState(prev => ({
+          ...prev,
+          enabled: true,
+          status: 'error',
+          error: message,
+        }));
+        return false;
+      } finally {
+        syncInFlightRef.current = false;
+        if (syncPendingRef.current) {
+          syncPendingRef.current = false;
+          void performSync();
+        }
+      }
+    },
+    [applyRemoteSettings],
+  );
 
   const commitActiveSegment = useCallback(
     (state: PomodoroTimerState, endedAt: number): boolean => {
@@ -151,20 +261,28 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
       const boundedEnd =
         state.endsAt !== null ? Math.min(endedAt, state.endsAt) : endedAt;
       const cleanActivity = normalizeActivityName(state.activity);
-      const {added, history: updated} = appendFocusSegment({
+      const {added, segment, history: updated} = appendFocusSegment({
         id: state.activeSegmentId,
         startedAt: state.activeSegmentStartedAt,
         endedAt: boundedEnd,
         ...(cleanActivity ? {activity: cleanActivity} : {}),
       });
       setHistory(updated);
+      if (added && segment && syncConfigRef.current) {
+        void performSync(undefined, {segments: [segment], settings: null});
+      }
       return added;
     },
-    [],
+    [performSync],
   );
 
   const finalizeIfFinished = useCallback(
-    (state: PomodoroTimerState, currentSettings: PomodoroSettings, now: number, allowSound: boolean) => {
+    (
+      state: PomodoroTimerState,
+      currentSettings: PomodoroSettings,
+      now: number,
+      allowSound: boolean,
+    ) => {
       if (state.status !== 'running' || state.endsAt === null || state.endsAt > now) {
         return state;
       }
@@ -193,23 +311,39 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
     [commitActiveSegment],
   );
 
-  // Client-only hydration from localStorage
+  // Client-only hydration from localStorage + initial cloud sync if configured
   useEffect(() => {
     const loadedSettings = loadSettings();
     const loadedHistory = loadHistory();
     const loadedWidgetOpen = loadWidgetOpen();
     const loadedTimer = loadTimerState(loadedSettings);
+    const loadedSync = loadSyncConfig();
     const now = Date.now();
 
     setSettings(loadedSettings);
     setHistory(loadedHistory);
     setWidgetOpenState(loadedWidgetOpen);
+    setSyncConfig(loadedSync);
+    syncConfigRef.current = loadedSync;
+
+    if (loadedSync) {
+      setSyncState({
+        enabled: true,
+        status: 'idle',
+        lastSyncedAt: null,
+        error: null,
+      });
+    }
 
     const resolvedTimer = finalizeIfFinished(loadedTimer, loadedSettings, now, false);
     setTimer(resolvedTimer);
     setNowMs(now);
     setHydrated(true);
-  }, [finalizeIfFinished]);
+
+    if (loadedSync) {
+      void performSync(loadedSync);
+    }
+  }, [finalizeIfFinished, performSync]);
 
   // Synchronize across browser tabs via storage event
   useEffect(() => {
@@ -224,12 +358,47 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
         const nextSettings = loadSettings();
         setTimer(loadTimerState(nextSettings));
         setNowMs(Date.now());
+      } else if (event.key === STORAGE_KEYS.syncConfig) {
+        const nextSync = loadSyncConfig();
+        setSyncConfig(nextSync);
+        syncConfigRef.current = nextSync;
+        if (!nextSync) {
+          setSyncState({
+            enabled: false,
+            status: 'disabled',
+            lastSyncedAt: null,
+            error: null,
+          });
+        }
       }
     }
 
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
   }, [hydrated]);
+
+  // Refresh from cloud when browser comes back online or tab regains focus after inactivity
+  useEffect(() => {
+    if (!hydrated || !syncConfig) return;
+
+    let lastVisibilitySync = Date.now();
+    const handleOnline = () => {
+      void performSync();
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastVisibilitySync > 60_000) {
+        lastVisibilitySync = Date.now();
+        void performSync();
+      }
+    };
+
+    window.addEventListener('online', handleOnline);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [hydrated, syncConfig, performSync]);
 
   // Accurate tick based on endsAt - Date.now(), also reconciles immediately when tab becomes visible
   useEffect(() => {
@@ -393,39 +562,127 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
     [commitActiveSegment],
   );
 
-  const updateSettings = useCallback((nextSettings: PomodoroSettings) => {
-    setSettings(nextSettings);
-    saveSettings(nextSettings);
+  const updateSettings = useCallback(
+    (nextSettings: PomodoroSettings) => {
+      const stamped: PomodoroSettings = {...nextSettings, updatedAt: Date.now()};
+      setSettings(stamped);
+      saveSettings(stamped);
 
-    const current = timerRef.current;
-    if (current.status === 'idle') {
-      const updatedTimer: PomodoroTimerState = {
-        ...current,
-        remainingMs: getPhaseDurationMs(current.phase, nextSettings),
-      };
-      setTimer(updatedTimer);
-      saveTimerState(updatedTimer);
-    }
-  }, []);
+      const current = timerRef.current;
+      if (current.status === 'idle') {
+        const updatedTimer: PomodoroTimerState = {
+          ...current,
+          remainingMs: getPhaseDurationMs(current.phase, stamped),
+        };
+        setTimer(updatedTimer);
+        saveTimerState(updatedTimer);
+      }
 
-  const updateSegmentActivity = useCallback((id: string, activity: string) => {
-    setHistory(updateFocusSegmentActivity(id, activity));
-  }, []);
+      if (syncConfigRef.current) {
+        void performSync(undefined, {segments: [], settings: stamped});
+      }
+    },
+    [performSync],
+  );
 
-  const removeSegment = useCallback((id: string) => {
-    setHistory(deleteFocusSegment(id));
-  }, []);
+  const updateSegmentActivity = useCallback(
+    (id: string, activity: string) => {
+      const {updated, history: nextHistory} = updateFocusSegmentActivity(id, activity);
+      setHistory(nextHistory);
+      if (updated && syncConfigRef.current) {
+        void performSync(undefined, {segments: [updated], settings: null});
+      }
+    },
+    [performSync],
+  );
+
+  const removeSegment = useCallback(
+    (id: string) => {
+      const {deleted, history: nextHistory} = deleteFocusSegment(id);
+      setHistory(nextHistory);
+      if (deleted && syncConfigRef.current) {
+        void performSync(undefined, {segments: [deleted], settings: null});
+      }
+    },
+    [performSync],
+  );
 
   const clearHistory = useCallback(() => {
-    clearStoredHistory();
+    const cloudEnabled = Boolean(syncConfigRef.current);
+    const tombstoned = clearStoredHistory(cloudEnabled);
     setHistory([]);
+    if (cloudEnabled && tombstoned.length > 0) {
+      void performSync(undefined, {segments: tombstoned, settings: null});
+    }
+  }, [performSync]);
+
+  const importHistoryJson = useCallback(
+    (rawJson: string) => {
+      const {importedCount, addedSegments, history: updated} = mergeImportedSegments(rawJson);
+      setHistory(updated);
+      if (addedSegments.length > 0 && syncConfigRef.current) {
+        void performSync(undefined, {segments: addedSegments, settings: null});
+      }
+      return importedCount;
+    },
+    [performSync],
+  );
+
+  const connectCloudSync = useCallback(
+    async (rawConfig: PomodoroSyncConfig) => {
+      const cleanConfig: PomodoroSyncConfig = {
+        endpoint: normalizeSyncEndpoint(rawConfig.endpoint),
+        token: rawConfig.token.trim(),
+      };
+      if (!cleanConfig.endpoint || !cleanConfig.token) {
+        throw new Error('Укажи URL Worker и токен синхронизации.');
+      }
+
+      setSyncState({
+        enabled: true,
+        status: 'syncing',
+        lastSyncedAt: null,
+        error: null,
+      });
+
+      const localSegments = loadHistoryRaw();
+      const localSettings = loadSettings();
+      const remote = await syncWithCloud(cleanConfig, {
+        segments: localSegments,
+        settings: localSettings.updatedAt ? localSettings : null,
+      });
+
+      saveSyncConfig(cleanConfig);
+      setSyncConfig(cleanConfig);
+      syncConfigRef.current = cleanConfig;
+
+      const {history: mergedActive} = mergeRemoteSegments(remote.segments);
+      setHistory(mergedActive);
+      applyRemoteSettings(remote.settings);
+
+      setSyncState({
+        enabled: true,
+        status: 'synced',
+        lastSyncedAt: Date.now(),
+        error: null,
+      });
+    },
+    [applyRemoteSettings],
+  );
+
+  const disconnectCloudSync = useCallback(() => {
+    saveSyncConfig(null);
+    setSyncConfig(null);
+    syncConfigRef.current = null;
+    setSyncState({
+      enabled: false,
+      status: 'disabled',
+      lastSyncedAt: null,
+      error: null,
+    });
   }, []);
 
-  const importHistoryJson = useCallback((rawJson: string) => {
-    const {importedCount, history: updated} = mergeImportedSegments(rawJson);
-    setHistory(updated);
-    return importedCount;
-  }, []);
+  const syncNow = useCallback(() => performSync(), [performSync]);
 
   // Today's total minutes (including currently running focus segment live)
   const todayFocusMinutes = useMemo(() => {
@@ -471,6 +728,8 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
       remainingMs,
       todayFocusMinutes,
       widgetOpen,
+      syncConfig,
+      syncState,
       setWidgetOpen,
       setActivity,
       start,
@@ -482,6 +741,9 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
       removeSegment,
       clearHistory,
       importHistoryJson,
+      connectCloudSync,
+      disconnectCloudSync,
+      syncNow,
     }),
     [
       hydrated,
@@ -492,6 +754,8 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
       remainingMs,
       todayFocusMinutes,
       widgetOpen,
+      syncConfig,
+      syncState,
       setWidgetOpen,
       setActivity,
       start,
@@ -503,6 +767,9 @@ export function PomodoroProvider({children}: {children: ReactNode}) {
       removeSegment,
       clearHistory,
       importHistoryJson,
+      connectCloudSync,
+      disconnectCloudSync,
+      syncNow,
     ],
   );
 

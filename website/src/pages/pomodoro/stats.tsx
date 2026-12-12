@@ -1,4 +1,4 @@
-import {useMemo, useRef, useState, type ChangeEvent} from 'react';
+import {useMemo, useRef, useState, type ChangeEvent, type FormEvent} from 'react';
 import Layout from '@theme/Layout';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import {
@@ -114,10 +114,15 @@ function PomodoroStatsContent() {
   const {
     hydrated,
     history,
+    syncConfig,
+    syncState,
     updateSegmentActivity,
     removeSegment,
     clearHistory,
     importHistoryJson,
+    connectCloudSync,
+    disconnectCloudSync,
+    syncNow,
     setWidgetOpen,
   } = usePomodoro();
 
@@ -127,6 +132,10 @@ function PomodoroStatsContent() {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingDraft, setEditingDraft] = useState('');
+  const [showSyncSettings, setShowSyncSettings] = useState(false);
+  const [endpointDraft, setEndpointDraft] = useState('');
+  const [tokenDraft, setTokenDraft] = useState('');
+  const [syncFormError, setSyncFormError] = useState<string | null>(null);
   const [hoveredCell, setHoveredCell] = useState<{
     dateLabel: string;
     hour: number;
@@ -206,11 +215,64 @@ function PomodoroStatsContent() {
 
   function handleClear() {
     if (history.length === 0) return;
-    if (window.confirm('Удалить всю сохранённую историю Pomodoro в этом браузере?')) {
+    const prompt = syncState.enabled
+      ? 'Удалить всю сохранённую историю Pomodoro (включая синхронизированную базу Cloudflare D1)?'
+      : 'Удалить всю сохранённую историю Pomodoro в этом браузере?';
+    if (window.confirm(prompt)) {
       clearHistory();
       setStatusMsg('История очищена.');
     }
   }
+
+  function openSyncSettings() {
+    setEndpointDraft(syncConfig?.endpoint ?? '');
+    setTokenDraft(syncConfig?.token ?? '');
+    setSyncFormError(null);
+    setShowSyncSettings(true);
+  }
+
+  async function handleConnectSync(event: FormEvent) {
+    event.preventDefault();
+    setSyncFormError(null);
+    try {
+      await connectCloudSync({endpoint: endpointDraft, token: tokenDraft});
+      setShowSyncSettings(false);
+      setStatusMsg('Облачная синхронизация Cloudflare D1 подключена и синхронизирована.');
+    } catch (error) {
+      setSyncFormError(
+        error instanceof Error ? error.message : 'Не удалось подключиться к Worker.',
+      );
+    }
+  }
+
+  async function handleManualSync() {
+    const ok = await syncNow();
+    if (ok) {
+      setStatusMsg('Данные синхронизированы с Cloudflare D1.');
+    }
+  }
+
+  function handleDisconnectSync() {
+    if (
+      window.confirm(
+        'Отключить облачную синхронизацию на этом устройстве? Локальная история и данные в D1 останутся нетронутыми.',
+      )
+    ) {
+      disconnectCloudSync();
+      setShowSyncSettings(false);
+      setStatusMsg('Облачная синхронизация отключена на этом устройстве.');
+    }
+  }
+
+  const syncStatusLabel = !syncState.enabled
+    ? 'Не подключена (только этот браузер)'
+    : syncState.status === 'syncing'
+      ? 'Синхронизация…'
+      : syncState.status === 'error'
+        ? `Ошибка: ${syncState.error ?? 'не удалось связаться с Worker'}`
+        : syncState.lastSyncedAt
+          ? `Синхронизировано в ${formatTimeStamp(syncState.lastSyncedAt)}`
+          : 'Подключена';
 
   if (!hydrated) {
     return (
@@ -226,10 +288,9 @@ function PomodoroStatsContent() {
     <main className={styles.page}>
       <header className={styles.hero}>
         <div>
-          <h1 className={styles.title}>Статистика Pomodoro</h1>
+          <h1 className={styles.title}>Статистика</h1>
           <p className={styles.subtitle}>
-            Сколько времени ты проводишь в концентрации по дням и в какие часы суток фокус
-            получается лучше всего. Отрезки автоматически разбиваются по границам часов и суток.
+            Сколько времени я провожу в концентрации с разбивкой по времени/задачам.
           </p>
         </div>
 
@@ -633,14 +694,132 @@ function PomodoroStatsContent() {
         </div>
       </section>
 
+      {/* Cloud Sync (Cloudflare Workers + D1) */}
+      <section className={styles.card} aria-labelledby="cloud-sync-heading">
+        <div className={styles.cardHeader}>
+          <div>
+            <h2 id="cloud-sync-heading" className={styles.syncHeading}>
+              <span>Облачная синхронизация (Cloudflare D1)</span>
+              <span
+                className={styles.syncBadge}
+                data-status={syncState.status}>
+                {syncState.enabled
+                  ? syncState.status === 'syncing'
+                    ? 'Синхронизация…'
+                    : syncState.status === 'error'
+                      ? 'Ошибка'
+                      : 'Подключено'
+                  : 'Локально'}
+              </span>
+            </h2>
+            <p className={styles.muted}>
+              {syncStatusLabel}
+              {syncConfig ? ` · ${syncConfig.endpoint}` : ''}
+            </p>
+          </div>
+
+          <div className={styles.utilityActions}>
+            {syncState.enabled ? (
+              <>
+                <button
+                  type="button"
+                  className={styles.actionBtn}
+                  disabled={syncState.status === 'syncing'}
+                  onClick={() => void handleManualSync()}>
+                  {syncState.status === 'syncing' ? 'Синхронизация…' : 'Синхронизировать'}
+                </button>
+                <button
+                  type="button"
+                  className={styles.actionBtn}
+                  onClick={() => (showSyncSettings ? setShowSyncSettings(false) : openSyncSettings())}>
+                  {showSyncSettings ? 'Скрыть настройки' : 'Настройки'}
+                </button>
+                <button
+                  type="button"
+                  className={styles.dangerBtn}
+                  onClick={handleDisconnectSync}>
+                  Отключить
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className={styles.actionBtn}
+                onClick={() => (showSyncSettings ? setShowSyncSettings(false) : openSyncSettings())}>
+                {showSyncSettings ? 'Скрыть форму' : 'Подключить Cloudflare D1'}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {showSyncSettings && (
+          <form className={styles.syncForm} onSubmit={event => void handleConnectSync(event)}>
+            <div className={styles.syncFields}>
+              <label className={styles.syncField}>
+                <span>URL Worker</span>
+                <input
+                  type="url"
+                  required
+                  placeholder="https://aggregation-pomodoro-sync.your-subdomain.workers.dev"
+                  value={endpointDraft}
+                  onChange={event => setEndpointDraft(event.target.value)}
+                  className={styles.syncInput}
+                />
+              </label>
+
+              <label className={styles.syncField}>
+                <span>Токен синхронизации (SYNC_TOKEN)</span>
+                <input
+                  type="password"
+                  required
+                  autoComplete="off"
+                  placeholder="Секретный токен из wrangler secret put SYNC_TOKEN"
+                  value={tokenDraft}
+                  onChange={event => setTokenDraft(event.target.value)}
+                  className={styles.syncInput}
+                />
+              </label>
+            </div>
+
+            {syncFormError && (
+              <p className={styles.syncError} role="alert">
+                {syncFormError}
+              </p>
+            )}
+
+            <div className={styles.syncFormActions}>
+              <button
+                type="submit"
+                className={styles.primaryBtn}
+                disabled={syncState.status === 'syncing'}>
+                {syncState.status === 'syncing'
+                  ? 'Проверка и синхронизация…'
+                  : 'Подключить и синхронизировать'}
+              </button>
+              <button
+                type="button"
+                className={styles.actionBtn}
+                onClick={() => setShowSyncSettings(false)}>
+                Отмена
+              </button>
+              <span className={styles.syncHint}>
+                Токен хранится только в <code>localStorage</code> этого браузера и не попадает в
+                исходный код сайта.
+              </span>
+            </div>
+          </form>
+        )}
+      </section>
+
       {/* Recent segments & data backup */}
       <section className={styles.card} aria-labelledby="history-heading">
         <div className={styles.cardHeader}>
           <div>
             <h2 id="history-heading">Последние отрезки фокуса и данные</h2>
             <p className={styles.muted}>
-              История хранится локально в <code>localStorage</code> этого браузера. Можно выгрузить
-              резервную копию в JSON или перенести её на другое устройство.
+              {syncState.enabled
+                ? 'Локальный кэш синхронизируется с базой Cloudflare D1. Также доступна выгрузка и импорт JSON.'
+                : 'История хранится локально в localStorage этого браузера. Можно подключить Cloudflare D1 выше или переносить данные через JSON.'}
             </p>
           </div>
 
