@@ -228,19 +228,38 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'category',
-          label: 'Анализ книг',
+          label: 'Конспект книг',
           collapsed: true,
           link: {
             type: 'generated-index',
-            slug: '/reading/book-analysis',
-            title: 'Анализ книг',
+            slug: '/reading/book-summary',
+            title: 'Конспект книг',
           },
           customProps: {
             icon: '📑',
             hideDescription: true,
           },
           items: [
-            {type: 'doc', id: 'reading/TheBookOnTheTaboo', label: 'The Book On The Taboo', customProps: {icon: '', hideDescription: true},}
+            {type: 'doc', id: 'reading/summaries/TheBookOnTheTaboo', label: 'The Book On The Taboo', customProps: {icon: '', hideDescription: true},},
+            {type: 'doc', id: 'reading/summaries/Autism', label: 'Аутизм. Взгляд изнутри', customProps: {icon: '', hideDescription: true},},
+            {
+              type: 'category', 
+              label: 'Introduction to Computing Systems',
+              collapsed: true,
+              link: {
+                type: 'generated-index',
+                slug: '/reading/book-summary/IntroToComputingSystems',
+                title: 'Introduction to Computing Systems',
+              },
+              customProps: {
+                hideDescription: true,
+              },
+              items: [
+                {type: 'doc', id: 'reading/summaries/IntroToComp/IntroToComputingSystems', label: 'Introduction to Computing Systems: From Bits and Gates to C and Beyond', customProps: {icon: '', hideDescription: true},},
+                {type: 'doc', id: 'reading/summaries/IntroToComp/questions', label: 'Вопросы для самопроверки', customProps: {icon: '', hideDescription: true},},
+              ],
+
+            },
           ],
         },
       ],

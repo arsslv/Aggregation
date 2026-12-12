@@ -437,3 +437,9 @@ html[data-theme='dark'] .theme-doc-markdown .callout {
 .theme-doc-markdown details.callout.alert[data-callout] > summary {
   padding-inline-start: 0;
 }
+
+/* Зазор между заголовком и текстом только у обычных callout’ов. */
+.theme-doc-markdown .callout[data-callout]:not(details)
+  > .callout-title + .callout-content {
+  margin-block-start: .55rem;
+}
