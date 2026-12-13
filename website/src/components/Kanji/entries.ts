@@ -885,6 +885,79 @@ export const entries = {
     components: [],
   },  
 
+  子: {
+    character: '子',
+    meanings: ['ребёнок', 'потомство'],
+    on: ['シ', 'ス'],
+    kun: ['こ'],
+    components: [],
+  }, 
+
+  手: {
+    character: '手',
+    meanings: ['рука'],
+    on: ['シュ'],
+    kun: ['て'],
+    components: [],
+  }, 
+
+  左: {
+    character: '左',
+    meanings: ['левый'],
+    on: ['サ'],
+    kun: ['ひだり'],
+    components: [
+      {symbol: 'ナ', label: 'нарвал'},
+      {symbol: '工', label: 'строительство'},
+    ],
+  },  
+
+  正: {
+    character: '正',
+    meanings: ['правильный', 'верный'],
+    on: ['セイ', 'ショウ'],
+    kun: ['ただしい'],
+    components: [
+      {symbol: '一', label: 'земля, нижний уровень'},
+      {symbol: '止', label: 'STOP'},
+    ],
+  },  
+
+  止: {
+    character: '止',
+    meanings: ['останавливать', 'прекращать'],
+    on: ['シ'],
+    kun: ['とまる', 'とめる'],
+    components: [],
+  }, 
+
+  王: {
+    character: '王',
+    meanings: ['царь', 'король'],
+    on: ['オウ'],
+    kun: [],
+    components: [],
+  }, 
+
+  小: {
+    character: '小',
+    meanings: ['маленький', 'небольшой'],
+    on: ['ショウ'],
+    kun: ['ちいさい'],
+    components: [],
+  }, 
+
+  右: {
+    character: '右',
+    meanings: ['правый', 'направо'],
+    on: ['ウ', 'ユウ'],
+    kun: ['みぎ'],
+    components: [
+      {symbol: 'ナ', label: 'нарвал'},
+      {symbol: '口', label: 'рот'},
+    ],
+  },  
+
 
 } satisfies Record<string, KanjiEntry>;
 
