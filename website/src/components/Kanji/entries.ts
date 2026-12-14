@@ -958,6 +958,59 @@ export const entries = {
     ],
   },  
 
+  本: {
+    character: '本',
+    meanings: ['книга', 'источник', 'начало'],
+    on: ['ホン'],
+    kun: ['もと'],
+    components: [],
+  },  
+
+  万: {
+    character: '万',
+    meanings: ['десять тысяч'],
+    on: ['マン', 'バン'],
+    kun: ['よろず'],
+    components: [],
+  },  
+
+  用: {
+    character: '用',
+    meanings: ['дело', 'занятие', 'задание'],
+    on: ['よう'],
+    kun: ['もちいる'],
+    components: [],
+  },  
+
+  久: {
+    character: '久',
+    meanings: ['долгий', 'длительный', 'давний'],
+    on: ['キュウ', 'ク'],
+    kun: ['ひさしい'],
+    components: [
+      {symbol: '勹', label: 'тюрьма'},
+      {symbol: '丿', label: 'скользить'},
+    ],
+  },  
+
+  元: {
+    character: '元',
+    meanings: ['начало', 'источник', 'основа'],
+    on: ['ゲン', 'ガン'],
+    kun: ['もと'],
+    components: [],
+  },  
+
+  午: {
+    character: '午',
+    meanings: ['полдень'],
+    on: ['ゴ'],
+    kun: ['うま'],
+    components: [
+      {symbol: '干', label: 'сухой'},
+      {symbol: '丿', label: 'скользить'},
+    ],
+  },  
 
 } satisfies Record<string, KanjiEntry>;
 
