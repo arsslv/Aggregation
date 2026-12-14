@@ -26,6 +26,10 @@ npm run build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+## Закрытый раздел
+
+Сборка и настройка `aggregation.avkl.spb.ru`: [инструкция для Ubuntu и Cloudflare Tunnel](private-site/README.md).
+
 ## Deployment
 
 Using SSH:

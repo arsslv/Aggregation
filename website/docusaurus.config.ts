@@ -84,6 +84,11 @@ const config: Config = {
           position: 'right',
         },
         {
+          href: 'https://aggregation.avkl.spb.ru/',
+          label: 'Закрытый раздел',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/arsslv/Aggregation',
           label: 'GitHub',
           position: 'right',
