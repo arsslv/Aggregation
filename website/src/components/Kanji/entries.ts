@@ -168,7 +168,7 @@ export const entries = {
 
  荒: {
     character: '荒',
-    meanings: ['грубый, резкий', 'пустошь'],
+    meanings: ['грубый, резкий', 'дикий', 'буйный', 'пустошь'],
     on: ['コウ'],
     kun: ['あらい', 'あれる'],
     readingMeanings: {
@@ -1011,6 +1011,60 @@ export const entries = {
       {symbol: '丿', label: 'скользить'},
     ],
   },  
+
+  太: {
+    character: '太',
+    meanings: ['толстый'],
+    on: ['タイ'],
+    kun: ['ふとい', 'ふとる'],
+    components: [
+      {symbol: '大', label: 'большой'},
+      {symbol: '丶', label: 'капля'},
+    ],
+  },  
+
+  毛: {
+    character: '毛',
+    meanings: ['мех', 'шерсть'],
+    on: ['モウ'],
+    kun: ['け'],
+    components: [],
+  },  
+
+  公: {
+    character: '公',
+    meanings: ['общественный', 'государственный', 'публичный'],
+    on: ['コウ'],
+    kun: ['おおやけ'],
+    components: [
+      {symbol: 'ハ', label: 'плавники'},
+      {symbol: 'ム', label: 'частный'},
+    ],
+  },  
+
+  引: {
+    character: '引',
+    meanings: ['тянуть', 'вести'],
+    on: ['イン'],
+    kun: ['ひく', 'ひける'],
+    components: [
+      {symbol: '弓', label: 'лук'},
+      {symbol: '｜', label: 'палка'},
+    ],
+  },  
+
+  生: {
+    character: '生',
+    meanings: ['жизнь', 'рождение'],
+    on: ['セイ', 'ショウ'],
+    kun: ['いきる', 'うまれる', 'はえる'],
+    components: [],
+    readingMeanings: {
+      'いきる': 'жить',
+      'うまれる': 'рождаться',
+      'はえる': 'расти, прорастать',
+    },
+  },
 
 } satisfies Record<string, KanjiEntry>;
 
