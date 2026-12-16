@@ -1066,6 +1066,78 @@ export const entries = {
     },
   },
 
+  戸: {
+    character: '戸',
+    meanings: ['дверь'],
+    on: ['コ'],
+    kun: ['と'],
+    components: [],
+  },  
+
+  切: {
+    character: '切',
+    meanings: ['резать', 'нарезать'],
+    on: ['セツ'],
+    kun: ['きる'],
+    components: [
+      {symbol: '七', label: 'семь'},
+      {symbol: '刀', label: 'мечь'},
+    ],
+  },  
+
+  少: {
+    character: '少',
+    meanings: ['мало', 'немного', 'скудный'],
+    on: ['ショウ'],
+    kun: ['すくない', 'すこし'],
+    components: [
+      {symbol: '小', label: 'маленький'},
+      {symbol: '丿', label: 'скользить'},
+    ],
+    readingMeanings: {
+      'すくない': 'малочисленный, редкий',
+      'すこし': 'немного, чуть-чуть',
+    },
+  },
+
+  市: {
+    character: '市',
+    meanings: ['город', 'рынок'],
+    on: ['シ'],
+    kun: ['いち'],
+    components: [
+      {symbol: '亠', label: 'крышка'},
+      {symbol: '巾', label: 'полотенце'},
+    ],
+  },  
+
+  牛: {
+    character: '牛',
+    meanings: ['корова', 'бык'],
+    on: ['ギュウ'],
+    kun: ['うし'],
+    components: [],
+  },  
+
+  分: {
+    character: '分',
+    meanings: ['часть', 'доля', 'минута', 'делить', 'понимать'],
+    on: ['ブン', 'フン', 'ブ'],
+    kun: ['わける', 'わかれる', 'わかる'],
+    components: [
+      {symbol: 'ハ', label: 'плавники'},
+      {symbol: '刀', label: 'меч'},
+    ],
+    readingMeanings: {
+      'ブン': 'часть, доля, состояние',
+      'フン': 'минуты',
+      'ブ': 'доли, проценты',
+      'わける': 'делить',
+      'わかれる': 'разделяться',
+      'わかる': 'понимать',
+    },
+  },
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;
