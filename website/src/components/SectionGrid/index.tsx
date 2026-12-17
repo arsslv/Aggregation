@@ -1,7 +1,14 @@
 import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
-const sections = [
+type Section = {
+  title: string;
+  icon: string;
+  to: string;
+  description: string;
+};
+
+const publicSections: Section[] = [
   {title: 'Полезное', icon: '🔗', to: '/useful/', description: 'Ссылки, видео, цитаты и лайфхаки'},
   {title: 'Чтение', icon: '📚', to: '/reading/', description: 'Списки книг и заметки о прочитанном'},
   {title: 'Память', icon: '🧠', to: '/memory/', description: 'Чертоги разума'},
@@ -11,7 +18,7 @@ const sections = [
   {title: 'Стихотворения', icon: '🖋️', to: '/poetry/', description: 'Список выученных стихотворений'},
 ];
 
-export default function SectionGrid() {
+export default function SectionGrid({sections = publicSections}: {sections?: readonly Section[]}) {
   return (
     <nav aria-label="Разделы сайта">
       <ul className={styles.grid}>

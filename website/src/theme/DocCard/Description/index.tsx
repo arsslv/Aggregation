@@ -5,7 +5,11 @@ import type {Props} from '@theme/DocCard/Description';
 
 import styles from './styles.module.css';
 
-export default function DocCardDescription({description}: Props): ReactNode {
+export default function DocCardDescription({item, description}: Props): ReactNode {
+  if ('customProps' in item && item.customProps?.hideDescription === true) {
+    return null;
+  }
+
   return (
     <p
       className={clsx(
