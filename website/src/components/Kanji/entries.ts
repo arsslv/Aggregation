@@ -1138,6 +1138,71 @@ export const entries = {
     },
   },
 
+  母: {
+    character: '母',
+    meanings: ['мать'],
+    on: ['ボ'],
+    kun: ['はは'],
+    components: [
+      {symbol: '日', label: 'солнце'},
+      {symbol: '丶', label: 'капля'},
+      {symbol: '丶', label: 'капля'},
+    ],
+  },  
+
+  矢: {
+    character: '矢',
+    meanings: ['стрела', 'дротик'],
+    on: ['シ'],
+    kun: ['や'],
+    components: [],
+  }, 
+
+
+  北: {
+    character: '北',
+    meanings: ['север'],
+    on: ['ホク'],
+    kun: ['きた'],
+    components: [
+      {symbol: '扌', label: 'пальцы'},
+      {symbol: '匕', label: 'ложка'},
+    ],
+  },  
+
+  冬: {
+    character: '冬',
+    meanings: ['зима'],
+    on: ['トウ'],
+    kun: ['ふゆ'],
+    components: [
+      {symbol: '夂', label: 'зима'},
+      {symbol: '二', label: 'два'},
+    ],
+  },  
+
+  広: {
+    character: '広',
+    meanings: ['широкий', 'просторный'],
+    on: ['コウ'],
+    kun: ['ひろい'],
+    components: [
+      {symbol: '广', label: 'навес'},
+      {symbol: 'ム', label: 'частный'},
+    ],
+  },  
+
+  友: {
+    character: '友',
+    meanings: ['друг'],
+    on: ['ユウ'],
+    kun: ['とも'],
+    components: [
+      {symbol: 'ナ', label: 'нарвал'},
+      {symbol: '又', label: 'табурет'},
+    ],
+  },  
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;
