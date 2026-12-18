@@ -1203,6 +1203,73 @@ export const entries = {
     ],
   },  
 
+  今: {
+    character: '今',
+    meanings: ['сейчас'],
+    on: ['コン'],
+    kun: ['いま'],
+    components: [],
+  }, 
+
+  内: {
+    character: '内',
+    meanings: ['внутри', 'внутренний'],
+    on: ['ナイ', 'ダイ'],
+    kun: ['うち'],
+    components: [
+      {symbol: '冂', label: 'голова'},
+      {symbol: '人', label: 'человек'},
+    ],
+  },  
+
+  半: {
+    character: '半',
+    meanings: ['половина', 'полу-'],
+    on: ['ハン'],
+    kun: ['なかば'],
+    components: [
+      {symbol: '⺌', label: 'трицератопс'},
+      {symbol: '干', label: 'сухой'},
+    ],
+  },  
+
+  古: {
+    character: '古',
+    meanings: ['старый', 'древний'],
+    on: ['コ'],
+    kun: ['ふる'],
+    components: [],
+  }, 
+
+  台: {
+    character: '台',
+    meanings: ['пьедестал', 'подставка', 'платформа', 'основание', 'площадка'],
+    on: ['ダイ', 'タイ'],
+    kun: [],
+    components: [
+      {symbol: 'ム', label: 'частный'},
+      {symbol: '口', label: 'рот'},
+    ],
+  },  
+
+  心: {
+    character: '心',
+    meanings: ['сердце', 'разум', 'дух'],
+    on: ['シン'],
+    kun: ['こころ'],
+    components: [],
+  }, 
+
+  父: {
+    character: '父',
+    meanings: ['отец'],
+    on: ['フ'],
+    kun: ['ちち'],
+    components: [],
+  }, 
+
+
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;
