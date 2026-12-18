@@ -1,13 +1,12 @@
 import React, {type ReactNode} from 'react';
 import {
-  useDocById,
   findFirstSidebarItemLink,
+  useDocById,
 } from '@docusaurus/plugin-content-docs/client';
 import {
   extractLeadingEmoji,
   useDocCardDescriptionCategoryItemsPlural,
 } from '@docusaurus/theme-common/internal';
-import isInternalUrl from '@docusaurus/isInternalUrl';
 import Layout from '@theme/DocCard/Layout';
 
 import type {Props} from '@theme/DocCard';
@@ -16,49 +15,36 @@ import type {
   PropSidebarItemLink,
 } from '@docusaurus/plugin-content-docs';
 
-function getFallbackEmojiIcon(
-  item: PropSidebarItemLink | PropSidebarItemCategory,
-): string {
-  if (item.type === 'category') {
-    return '';
-  }
-  return ''; 
-}
+type CardItem = PropSidebarItemLink | PropSidebarItemCategory;
 
-function getIconTitleProps(
-  item: PropSidebarItemLink | PropSidebarItemCategory,
-): {icon: ReactNode; title: string} {
-  const extracted = extractLeadingEmoji(item.label);
-  const customIcon = item.customProps?.icon as string | undefined;
-  const emoji =
-    customIcon === '' // ← пустая строка = без иконки
-      ? ''
-      : customIcon ?? extracted.emoji ?? getFallbackEmojiIcon(item);
-  console.log('DocCard icon debug:', {label: item.label, customProps: item.customProps, emoji});
+function getIconTitleProps(item: CardItem) {
+  const {emoji, rest} = extractLeadingEmoji(item.label);
+  const customIcon = item.customProps?.icon;
+
   return {
-    icon: emoji,
-    title: extracted.rest.trim(),
+    // Пустая строка — явное указание не показывать иконку.
+    icon: typeof customIcon === 'string' ? customIcon : (emoji ?? ''),
+    title: rest.trim(),
   };
 }
 
 function CardCategory({item}: {item: PropSidebarItemCategory}): ReactNode {
-  const href = findFirstSidebarItemLink(item);
   const categoryItemsPlural = useDocCardDescriptionCategoryItemsPlural();
+  const href = item.href ?? findFirstSidebarItemLink(item);
 
-  // Unexpected: categories that don't have a link have been filtered upfront
-  if (!href) {
-    return null;
-  }
+  if (!href) return null;
+
+  const description =
+    item.customProps?.hideDescription === true
+      ? undefined
+      : (item.description ?? categoryItemsPlural(item.items.length));
+
   return (
     <Layout
       item={item}
       className={item.className}
       href={href}
-      description={
-        item.customProps?.hideDescription === true
-          ? undefined
-          : item.description ?? categoryItemsPlural(item.items.length)
-      }
+      description={description}
       {...getIconTitleProps(item)}
     />
   );
@@ -66,16 +52,17 @@ function CardCategory({item}: {item: PropSidebarItemCategory}): ReactNode {
 
 function CardLink({item}: {item: PropSidebarItemLink}): ReactNode {
   const doc = useDocById(item.docId ?? undefined);
+  const description =
+    item.customProps?.hideDescription === true
+      ? undefined
+      : (item.description ?? doc?.description);
+
   return (
     <Layout
       item={item}
       className={item.className}
       href={item.href}
-      description={
-        item.customProps?.hideDescription === true
-          ? undefined
-          : item.description ?? doc?.description
-      }
+      description={description}
       {...getIconTitleProps(item)}
     />
   );
@@ -83,11 +70,11 @@ function CardLink({item}: {item: PropSidebarItemLink}): ReactNode {
 
 export default function DocCard({item}: Props): ReactNode {
   switch (item.type) {
-    case 'link':
-      return <CardLink item={item} />;
     case 'category':
       return <CardCategory item={item} />;
+    case 'link':
+      return <CardLink item={item} />;
     default:
-      throw new Error(`unknown item type ${JSON.stringify(item)}`);
+      throw new Error(`Unsupported DocCard item: ${JSON.stringify(item)}`);
   }
 }
