@@ -1269,6 +1269,73 @@ export const entries = {
   }, 
 
 
+  先: {
+    character: '先',
+    meanings: ['предыдущий', 'прошлый'],
+    on: ['セン'],
+    kun: ['さき'],
+    components: [
+      {symbol: '丿', label: 'скользить'},
+      {symbol: '土', label: 'земля, почва'},
+      {symbol: '儿', label: 'ноги'},
+    ],
+  },  
+
+  代: {
+    character: '代',
+    meanings: ['эпоха', 'поколение', 'замена', 'плата', 'компенсация'],
+    on: ['タイ', 'ダイ'],
+    kun: ['かわる', 'かえる', 'よ', 'しろ'],
+    components: [
+      {symbol: 'ｲ', label: 'лидер'},
+      {symbol: '弋', label: 'церемония'},
+    ],
+    readingMeanings: {
+      'かわる': 'заменять, меняться',
+      'かえる': 'заменять, меняться',
+      'よ': 'поколение, век, эпоха',
+      'しろ': 'плата, компенсация',
+    },
+  },
+
+
+  皮: {
+    character: '皮',
+    meanings: ['кожа', 'шкура', 'кожура'],
+    on: ['ヒ'],
+    kun: ['かわ', 'けがわ'],
+    components: [
+      {symbol: '丿', label: 'скользить'},
+      {symbol: '支', label: 'ветка'},
+    ],
+  },  
+
+  平: {
+    character: '平',
+    meanings: ['ровный', 'плоский', 'спокойный', 'мир'],
+    on: ['ヘイ', 'ビョウ'],
+    kun: ['たいら', 'ひら'],
+    components: [
+      {symbol: '干', label: 'сухой'},
+      {symbol: '丷', label: 'рога'},
+    ],
+  },  
+
+  皿: {
+    character: '皿',
+    meanings: ['тарелка', 'блюдо'],
+    on: ['ベイ'],
+    kun: ['さら'],
+    components: [],
+  }, 
+
+  虫: {
+    character: '虫',
+    meanings: ['насекомое', 'жук', 'червь'],
+    on: ['チュウ'],
+    kun: ['むし'],
+    components: [],
+  }, 
 
 } satisfies Record<string, KanjiEntry>;
 
