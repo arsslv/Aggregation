@@ -1337,6 +1337,58 @@ export const entries = {
     components: [],
   }, 
 
+  央: {
+    character: '央',
+    meanings: ['центр', 'середина'],
+    on: ['オウ'],
+    kun: [],
+    components: [
+      {symbol: '大', label: 'большой'},
+      {symbol: '冂', label: 'голова'},
+    ],
+  },  
+
+  氷: {
+    character: '氷',
+    meanings: ['лёд'],
+    on: ['ヒョウ'],
+    kun: ['こおり', 'こおる'],
+    components: [
+      {symbol: '丶', label: 'капля'},
+      {symbol: '水', label: 'вода'},
+    ],
+  },  
+
+  村: {
+    character: '村',
+    meanings: ['деревня', 'село'],
+    on: ['ソン'],
+    kun: ['むら'],
+    components: [
+      {symbol: '木', label: 'дерево'},
+      {symbol: '寸', label: 'размеры'},
+    ],
+  },  
+
+  赤: {
+    character: '赤',
+    meanings: ['красный'],
+    on: ['セキ', 'シャク'],
+    kun: ['あか'],
+    components: [],
+  }, 
+
+  暁: {
+    character: '暁',
+    meanings: ['рассвет', 'заря'],
+    on: ['ギョウ'],
+    kun: ['あかつき'],
+    components: [
+      {symbol: '日', label: 'солнце'},
+      {symbol: '尭', label: 'лудоман'},
+    ],
+  },  
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;
