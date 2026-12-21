@@ -5,4 +5,5 @@ title: Планируется
 # **Планируется**
 
 - проект для папы;
-- app-checker.
+- app-checker;
+- UX Sing-box допилить.
