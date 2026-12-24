@@ -1534,6 +1534,36 @@ export const entries = {
     components: [],
   }, 
 
+  号: {
+    character: '号',
+    meanings: ['номер'],
+    on: ['ゴウ'],
+    kun: [],
+    components: [
+      {symbol: '口', label: 'рот'},
+      {symbol: '丂', label: 'нищий'},
+    ],
+  }, 
+
+  不: {
+    character: '不',
+    meanings: ['отрицание «не-»'],
+    on: ['フ', 'ブ'],
+    kun: [],
+    components: [],
+  }, 
+
+  仕: {
+    character: '仕',
+    meanings: ['служить', 'делать', 'работать'],
+    on: ['シ', 'ジ'],
+    kun: ['つかえる'],
+    components: [
+      {symbol: 'ｲ', label: 'лидер'},
+      {symbol: '士', label: 'самурай'},
+    ],
+  }, 
+  
 
 } satisfies Record<string, KanjiEntry>;
 
