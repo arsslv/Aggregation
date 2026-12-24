@@ -1484,8 +1484,55 @@ export const entries = {
     components: [],
   }, 
 
+  花: {
+    character: '花',
+    meanings: ['цветок'],
+    on: ['カ'],
+    kun: ['はな'],
+    components: [
+      {symbol: '艹', label: 'цветы'},
+      {symbol: 'ｲ', label: 'лидер'},
+      {symbol: '匕', label: 'ложка'},
+    ],
+  },  
 
+  打: {
+    character: '打',
+    meanings: ['бить', 'ударять'],
+    on: ['ダ'],
+    kun: ['うつ'],
+    components: [
+      {symbol: '扌', label: 'пальцы'},
+      {symbol: '丁', label: 'улица'},
+    ],
+  },  
 
+  名: {
+    character: '名',
+    meanings: ['имя', 'репутация', 'слава'],
+    on: ['メイ', 'ミョウ'],
+    kun: ['な'],
+    components: [
+      {symbol: '夕', label: 'вечер'},
+      {symbol: '口', label: 'рот'},
+    ],
+  },  
+
+  耳: {
+    character: '耳',
+    meanings: ['ухо', 'слух'],
+    on: ['ジ'],
+    kun: ['みみ'],
+    components: [],
+  }, 
+
+  糸: {
+    character: '糸',
+    meanings: ['нить', 'пряжа', 'струна', 'волокно'],
+    on: ['シ'],
+    kun: ['いと'],
+    components: [],
+  }, 
 
 
 } satisfies Record<string, KanjiEntry>;
