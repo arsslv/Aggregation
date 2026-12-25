@@ -364,7 +364,7 @@ export const entries = {
     kun: ['めぐる'],
     components: [
       {symbol: '方', label: 'направление'},
-      {symbol: 'ノ', label: 'пистолет'},
+      {symbol: '𠂉', label: 'пистолет'},
       {symbol: '疋', label: 'вешалка'},
     ],
   },
@@ -1541,7 +1541,8 @@ export const entries = {
     kun: [],
     components: [
       {symbol: '口', label: 'рот'},
-      {symbol: '丂', label: 'нищий'},
+      {symbol: '勹', label: 'тюрьма'},
+      {symbol: '一', label: 'земля, нижний уровень'},
     ],
   }, 
 
@@ -1563,7 +1564,58 @@ export const entries = {
       {symbol: '士', label: 'самурай'},
     ],
   }, 
-  
+
+  青: {
+    character: '青',
+    meanings: ['синий', 'зелёный', 'молодой'],
+    on: ['セイ', 'ショウ'],
+    kun: ['あおい'],
+    components: [],
+  }, 
+
+  年: {
+    character: '年',
+    meanings: ['год', 'возраст'],
+    on: ['ネン'],
+    kun: ['とし'],
+    components: [
+      {symbol: '𠂉', label: 'пистолет'},
+      {symbol: '牛', label: 'корова, бык'},
+    ],
+  }, 
+
+  世: {
+    character: '世',
+    meanings: ['мир', 'общество', 'поколение', 'эпоха'],
+    on: ['セイ', 'セ'],
+    kun: ['よ'],
+    components: [],
+  }, 
+
+    足: {
+    character: '足',
+    meanings: ['cтопа', 'хватать', 'добавлять'],
+    on: ['ソク'],
+    kun: ['あし', 'たりる', 'たす'],
+    components: [],
+    readingMeanings: {
+      'あし': 'стопа',
+      'たりる': 'хватать',
+      'たす': 'добавлять',
+    },
+  },
+
+
+  他: {
+    character: '他',
+    meanings: ['другой'],
+    on: ['タ'],
+    kun: ['ほか'],
+    components: [
+      {symbol: 'ｲ', label: 'лидер'},
+      {symbol: '也', label: 'аллигатор'},
+    ],
+  }, 
 
 } satisfies Record<string, KanjiEntry>;
 
