@@ -1617,6 +1617,60 @@ export const entries = {
     ],
   }, 
 
+  気: {
+    character: '気',
+    meanings: ['дух', 'настроение', 'воздух', 'энергия'],
+    on: ['キ'],
+    kun: [],
+    components: [
+      {symbol: '气', label: 'энергия'},
+      {symbol: 'メ', label: 'клад'},
+    ],
+  }, 
+
+  交: {
+    character: '交',
+    meanings: ['пересекаться', 'смешиваться', 'обмениваться', 'общаться'],
+    on: ['キ'],
+    kun: ['まぜる', 'まじわる', 'かわす'],
+    components: [
+      {symbol: '亠', label: 'крышка'},
+      {symbol: '父', label: 'отец'},
+    ],
+    readingMeanings: {
+      'まぜる': 'смешивать',
+      'まじわる': 'пересекаться, сближаться',
+      'かわす': 'обмениваться',
+    },
+  }, 
+
+  多: {
+    character: '多',
+    meanings: ['много', 'многочисленный'],
+    on: ['タ'],
+    kun: ['おおい'],
+    components: [
+      {symbol: '夕', label: 'вечер'},
+      {symbol: '夕', label: 'вечер'},
+    ],
+  }, 
+
+  里: {
+    character: '里',
+    meanings: ['деревня', 'родной край'],
+    on: ['さと'],
+    kun: ['リ'],
+    components: [],
+  }, 
+
+  自: {
+    character: '自',
+    meanings: ['сам', 'себя', 'лично'],
+    on: ['ジ'],
+    kun: ['みずから'],
+    components: [],
+  }, 
+
 } satisfies Record<string, KanjiEntry>;
 
 export type KanjiId = keyof typeof entries;
