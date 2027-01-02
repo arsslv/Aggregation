@@ -14,7 +14,7 @@ slug: /reading/book-list/to_read
 - *Voss Chris* — "Never Split the Difference: Negotiating as if Your Life Depended on It";
 - *Brian W. Kernigan, Rob Pike* — "The UNIX Programming Environment";
 - *Noam Nisan, Shimon Schocken* — "The Elements of Computing Systems";
-- **William Shots* — "The Linux Command Line".
+- *William Shots* — "The Linux Command Line".
 
 ### **Русский**
 

@@ -6,7 +6,7 @@ title: Видео
 
 - [Superhuman strength training](https://youtu.be/ixmxOlcrlUc?si=mEYiDUWISwXM71vK);
 - [Every morning routine to get shredded](https://youtu.be/Z_zHF-UwO5A?si=mPUNmEENEbtzUDxK);
-- [Зарядка на каждое утро](https://youtu.be/bQtjJdszX1o?si=oq3DuoDYRyLJpjSM);
+- [зарядка на каждое утро](https://youtu.be/bQtjJdszX1o?si=oq3DuoDYRyLJpjSM);
 - [The best Primal Flow excercises that can be done anywhere](https://www.youtube.com/watch?v=VDLCaLkzuwo);
 - [Posture 1](https://youtu.be/wQylqaCl8Zo?si=XtzbHG5WI6_Tq1g_);
 - [Posture 2](https://youtu.be/gfSCZbb9MOY?si=AmtbhP8GZZC5TJ5Q);
@@ -14,17 +14,17 @@ title: Видео
 - [Full body workout](https://youtu.be/Tz9d7By2ytQ?si=JanuAEYG7t8tm2M_);
 - [6 Pack Abs training 1](https://youtu.be/3p8EBPVZ2Iw?si=P46U696tIHnfAN8-);
 - [6 Pack Abs training 2](https://youtu.be/ofTiKY3hYdE?si=JHSCwybHQJhMyqR7);
-- [Пресс 1](https://youtu.be/o0T9qoofUNY?si=PUOJLpzcMAWnUebI);
-- [Пресс 2](https://youtu.be/xD8DmciWHg8?si=VcdR8VUT6iN2EvJa);
+- [пресс 1](https://youtu.be/o0T9qoofUNY?si=PUOJLpzcMAWnUebI);
+- [пресс 2](https://youtu.be/xD8DmciWHg8?si=VcdR8VUT6iN2EvJa);
 - [Ab workout](https://youtu.be/HVV84F_Zn5s?si=yIt2DOqA2dpMga8b);
 - [Shoulder workout](https://youtu.be/9aT-GUy81wg?si=xNlMhb2YqfhP_J9W);
 - [Legs workout](https://youtu.be/zFRC3G8GDRw?si=ZG4jjYMasew_GCrH);
 - [Вим Хофф 1](https://youtu.be/J-07t8B7CQc?si=PvskzpiPkRXMO9Hj);
 - [Вим Хофф 2](https://youtu.be/LJLanvRn4Ec?si=aiKUUrXkbl0LL19d);
 - [Wim Hof The Iceman Demonstrates His Breathing Technique with Lewis Howes](https://youtu.be/RW1C_3OXhEs?si=60CthpAtNkIinsnc)
-- [Боли в пояснице](https://youtu.be/vZUlT4mGwBA?si=NeK_Ycog9wKRZ_hB);
-- [Боевой метод Брюса Ли](https://youtu.be/IaDne8wCy3M?si=7VbfEeAJdu_fAUne);
-- [Инфа про мышцы и физические упражнения](https://youtu.be/UNk-fMh1c60?si=66OqsAsEAMmYaWJZ);
+- [боли в пояснице](https://youtu.be/vZUlT4mGwBA?si=NeK_Ycog9wKRZ_hB);
+- [боевой метод Брюса Ли](https://youtu.be/IaDne8wCy3M?si=7VbfEeAJdu_fAUne);
+- [инфа про мышцы и физические упражнения](https://youtu.be/UNk-fMh1c60?si=66OqsAsEAMmYaWJZ);
 - [How I Grew My Neck Thicker](https://youtu.be/Z6eRhXauwt4?si=OXFrEi6MyIqx7UzF);
 - [Ankle Exercises for Strength & Mobility](https://youtu.be/QV-x1tK7U4w?si=1s2HiDn8S9oDiojI);
 - [The 3 Most IMPORTANT Muscles To Stretch...That You Don't](https://youtu.be/dBa0QMTGTVc?si=Qo1NwJhS5Plp4-AE);
@@ -34,7 +34,7 @@ title: Видео
 - [Glute Bridges Fix Your Glutes, Back, & Posture!](https://youtu.be/vXbfYIMAJZU?si=KNIFverHXT1cY0xq);
 - [Crab is the Antidote to Sitting and it Feels GREAT](https://youtu.be/HMAKPhmSlYM?si=vnem3XxTFGFiBkCe);
 - [The PERFECT Mobility Routine To Get Your Sh*t Together!](https://youtu.be/TSIbzfcnv_8?si=XuCoWSZsiZcpunbB);
-- [Лучшее упражнение для спины и осанки ](https://youtu.be/GZKDrzKkeiA?si=GnqIsgNr4qnzKn5E);
+- [лучшее упражнение для спины и осанки](https://youtu.be/GZKDrzKkeiA?si=GnqIsgNr4qnzKn5E);
 - [ИСПРАВЬ ЭТО! Гиперлордоз](https://youtu.be/Qz7zMYvrFLw?si=kEAHZc4eqSY1kvMV);
 - [Бей правильно и УДАР НЕ УВИДЯТ](https://youtu.be/hU6Sdd9BAyQ?si=Q2YBEg-qjc8C8woS);
 - [Calisthenics for Beginners | In Depth Step-by-Step Guide to Building Strength and Muscle](https://youtu.be/vczr0WuYK9g?si=2btIJ0cr0FgiSPtm);

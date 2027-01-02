@@ -191,6 +191,15 @@ const sidebars: SidebarsConfig = {
                 hideDescription: true,
               },
             },
+            {
+              type: 'doc',
+              id: 'useful/skills',
+              label: 'Скиллы',
+              customProps: {
+                icon: "",
+                hideDescription: true,
+              },
+            },
           ],
         },
         {type: 'doc', id: 'useful/citations', label: 'Цитаты', customProps: {icon: '💭', hideDescription: true},},
